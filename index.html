@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hand Hygiene Monitor</title>
-<meta name="claude:search" content="A guided presentation of a hospital hand hygiene monitor, told in an illustrated hospital: the problem statement, an introduction, a module at the wash basin, a module at the patient bed, the alert and the results. Plays by itself or scene by scene.">
+<meta name="claude:search" content="A guided presentation of a hospital hand hygiene monitor, told in an illustrated hospital: an introduction, the problem statement, a module at the wash basin, a module at the patient bed, the alert and the results. Plays by itself or scene by scene.">
 <style>
 /* VOICE work, shown on a projector to founders, executives and college directors
    IDEA one hospital in cross-section; the story walks through its rooms
@@ -47,8 +47,8 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
 .who { transition:transform 1s linear, opacity .5s }
 .left .flip { transform:scaleX(-1) }
 .arm, .fore { transition:transform .35s }
-.walk .body { animation:bob .36s ease-in-out infinite alternate }
-.walk .leg, .walk .arm { animation:swing .72s ease-in-out infinite alternate }
+.walk .body { animation:bob .25s ease-in-out infinite alternate }
+.walk .leg, .walk .arm { animation:swing .5s ease-in-out infinite alternate }
 .walk .leg.b, .walk .arm.f { animation-direction:alternate-reverse }
 .walk .arm { --a:18deg }
 .wash .arm { transform:rotate(-30deg) }
@@ -56,7 +56,7 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
 .wash .fore.f { animation:rubbing .3s ease-in-out infinite alternate }
 .reach .arm.f { transform:rotate(-52deg) }
 .reach .fore.f { transform:rotate(-14deg) }
-.leaf { transition:transform .6s ease-in-out }
+.leaf { transition:transform .4s ease-in-out }
 .open .leaf { transform:scaleX(.16) }
 .run { opacity:0; transition:opacity .3s }
 .on > .run { opacity:1 }
@@ -74,7 +74,7 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
 .horn path { fill:none; stroke:var(--miss); stroke-width:5; stroke-linecap:round; opacity:0 }
 .horn .lamp { fill:#4b615b }
 .horn.beep .lamp { fill:#ff4a3d }
-.horn.beep path { animation:wave .5s ease-out 3 }
+.horn.beep path { animation:wave .45s ease-out 2 }
 @keyframes bob { to { transform:translateY(-3px) } }
 @keyframes swing { from { transform:rotate(var(--a,25deg)) } to { transform:rotate(calc(-1 * var(--a,25deg))) } }
 @keyframes rubbing { from { transform:rotate(-46deg) } to { transform:rotate(-62deg) } }
@@ -98,26 +98,28 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
 .state.due { background:#f3b61f; color:#2b2000 }
 /* title */
 #s-title .room { left:600px; width:1000px }
-#s-title .words { position:absolute; left:0; top:0; bottom:0; width:660px; background:var(--green); color:#fff; padding:112px 56px 0 72px }
+#s-title .words { position:absolute; left:0; top:0; bottom:0; width:660px; background:var(--green); color:#fff; padding:196px 64px 0 72px }
 #s-title h1 { font-size:90px; line-height:.98; font-weight:700; letter-spacing:-.03em }
-#s-title h2 { margin-top:52px; font-size:26px; letter-spacing:0; color:#8be0bb }
-#s-title p { margin-top:12px; font-size:30px; line-height:1.36 }
+#s-title p { margin-top:30px; font-size:28px; line-height:1.35; color:#d6e6e0 }
 /* introduction: the team's three opening slides */
 #s-intro .hai { position:absolute; left:72px; top:150px; font-size:38px; color:var(--soft) }
 .counts { position:absolute; left:72px; right:72px; top:350px; display:grid; grid-template-columns:repeat(3,1fr); gap:56px }
-.counts li { border-top:3px solid var(--green); padding-top:30px; font-size:34px; line-height:1.3; opacity:0; transform:translateY(18px); transition:opacity .7s, transform .7s }
+.counts li { border-top:3px solid var(--green); padding-top:30px; font-size:34px; line-height:1.3; opacity:0; transform:translateY(18px); transition:opacity .45s, transform .45s }
 .counts li.on { opacity:1; transform:none }
 .counts b { display:block; margin-bottom:14px; font-size:86px; line-height:1; letter-spacing:-.04em; color:var(--green); white-space:nowrap }
 #s-question { display:grid; align-items:center; padding:0 72px }
 #s-question h2 { max-width:1300px; font-size:120px; line-height:1.02; letter-spacing:-.035em; color:var(--miss) }
 .photos { position:absolute; inset:96px 72px; display:grid; grid-template-columns:repeat(3,1fr); gap:24px }
-.photos img { width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .9s }
+.photos img { width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .6s }
 .photos img.on { opacity:1 }
+/* problem statement */
+#s-statement h2 { font-size:36px; color:#8be0bb }
+#s-statement p { position:absolute; left:72px; top:190px; width:1400px; font-size:68px; font-weight:600; line-height:1.2; letter-spacing:-.02em; text-wrap:balance }
 .source { position:absolute; left:72px; bottom:26px }
 /* solution */
-.wire { fill:none; stroke:var(--ok); stroke-width:5; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 1.1s ease-in-out }
+.wire { fill:none; stroke:var(--ok); stroke-width:5; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset .7s ease-in-out }
 .wire.on { stroke-dashoffset:0 }
-.part { opacity:0; transition:opacity .7s }
+.part { opacity:0; transition:opacity .45s }
 .part.on { opacity:1 }
 .tip { fill:none; stroke:var(--ok); stroke-width:5; stroke-linecap:round; stroke-linejoin:round }
 .mod { position:absolute; top:142px; width:432px }
@@ -187,7 +189,7 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
 .bars h3 { font-size:24px; margin-bottom:14px }
 .bars li { display:grid; grid-template-columns:200px 1fr 46px; gap:16px; align-items:center; height:62px }
 .bars .track { height:28px; background:var(--mint) }
-.bars .track i { display:block; height:100%; width:0; background:var(--ok); transition:width 1.1s ease-out }
+.bars .track i { display:block; height:100%; width:0; background:var(--ok); transition:width .7s ease-out }
 .bars .v { font-weight:700; text-align:right }
 .foot { position:absolute; left:72px; right:72px; bottom:40px; padding-top:22px; border-top:1px solid var(--line) }
 /* dashboard */
@@ -212,7 +214,7 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
 .split { display:flex; height:96px; color:#fff; font-size:26px; font-weight:700 }
 .split span { display:flex; align-items:center; padding-left:22px; white-space:nowrap; overflow:hidden }
 .split .cost { background:var(--green) }
-.split .rest { width:0; background:var(--ok); transition:width 1.2s .3s ease-out }
+.split .rest { width:0; background:var(--ok); transition:width .8s .2s ease-out }
 .on .split .rest { width:calc(100% * 995 / 1499) }
 .names { display:flex; margin-top:10px; color:var(--soft) }
 .parts { position:absolute; right:72px; top:176px; width:530px }
@@ -229,9 +231,9 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
 <body>
 <div id="stage">
 
-<section class="scene" id="s-title" data-chapter="Problem statement">
+<section class="scene" id="s-title" data-chapter="">
   <svg class="room" id="r-title" viewBox="300 -90 800 686" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-  <div class="words"><h1>Hand Hygiene Monitor</h1><h2>Problem statement</h2><p>How can we ensure that healthcare workers follow proper hand hygiene practices at the right time, especially during patient interactions, without compromising patient privacy?</p></div>
+  <div class="words"><h1>Hand Hygiene Monitor</h1><p>It knows who cleaned their hands, whether every step was done, and when it was missed.</p></div>
 </section>
 
 <section class="scene" id="s-intro" data-chapter="Introduction" data-hold="11">
@@ -244,6 +246,11 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
 
 <section class="scene" id="s-photos" data-chapter="Introduction" data-hold="7">
   <div class="photos"><img src="images/wash1.jpg" alt="Soapy hands under a tap" style="object-position:32% 50%"><img src="images/wash2.jpg" alt="Hands rinsed over a basin" style="object-position:50% 50%"><img src="images/wash3.jpg" alt="Hands rubbed together at a basin" style="object-position:46% 50%"></div>
+</section>
+
+<section class="scene dark" id="s-statement" data-chapter="Problem statement" data-hold="13">
+  <div class="head"><h2>Problem statement</h2></div>
+  <p>How can we ensure that healthcare workers follow proper hand hygiene practices at the right time, especially during patient interactions, without compromising patient privacy?</p>
 </section>
 
 <section class="scene" id="s-solution" data-chapter="Solution" data-hold="14">
@@ -263,14 +270,14 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
 <section class="scene" id="s-good" data-chapter="Wash station" data-rub="best_wash">
   <div class="head"><h2>The camera checks every step</h2></div>
   <div class="film" style="width:840px;height:630px"><video playsinline muted preload="auto"></video><div class="none">videos/best_wash.mp4 is missing</div></div>
-  <p class="under small" style="top:788px">Recorded hand wash with the system's own result, shown at twice the speed</p>
+  <p class="under small" style="top:788px">Recorded hand wash with the system's own result, shown at three times the speed</p>
   <div class="beside" style="width:568px"><h3></h3><ol class="steps"></ol><div class="verdict"><b></b><span></span></div></div>
 </section>
 
 <section class="scene" id="s-bad" data-chapter="Wash station" data-rub="not_done_properly">
   <div class="head"><h2>Missed steps are named</h2></div>
   <div class="film" style="width:840px;height:630px"><video playsinline muted preload="auto"></video><div class="none">videos/not_done_properly.mp4 is missing</div></div>
-  <p class="under small" style="top:788px">Recorded hand wash with the system's own result, shown at twice the speed</p>
+  <p class="under small" style="top:788px">Recorded hand wash with the system's own result, shown at three times the speed</p>
   <div class="beside" style="width:568px"><h3></h3><ol class="steps"></ol><div class="verdict bad"><b></b><span></span></div></div>
 </section>
 
@@ -362,7 +369,7 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-const CLIPS = window.CLIPS, RUBS = window.RUBS, SPEED = 2;           // SPEED: how fast the two hand wash videos play
+const CLIPS = window.CLIPS, RUBS = window.RUBS, SPEED = 3, PACE = .6;          // SPEED: how fast the two hand wash videos play; PACE: below 1, the drawn scenes and the waits are shorter
 const TICK = '<svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>';
 const STAFF = {
   doctor: { name:"Dr. Arjun Rao", role:"Ward doctor, badge 0427" },
@@ -425,12 +432,12 @@ for (const [id, kind] of [["t-dr", "doctor"], ["o-dr", "doctor"], ["p-dr", "doct
 
 /* ---------- moving the people ---------- */
 let acts = [];
-const later = (ms, f) => acts.push(setTimeout(f, ms));
+const later = (ms, f) => acts.push(setTimeout(f, ms * PACE));
 const act = list => list.forEach(([ms, f]) => later(ms, f));
 const on = (id, yes) => $(id).classList.toggle("on", yes);
 function stand(id, x, y, opacity = 1) { const g = $(id); g.at = x; g.style.transition = "none"; g.setAttribute("class", "who"); g.style.transform = `translate(${x}px,${y}px)`; g.style.opacity = opacity; void g.getBoundingClientRect(); g.style.transition = ""; }
 function pose(id, name) { const g = $(id); g.classList.remove("walk", "wash", "reach"); if (name) g.classList.add(name); }
-function walk(id, x, y, ms) { const g = $(id); pose(id, "walk"); g.classList.toggle("left", x < g.at); g.at = x; g.style.opacity = 1; g.style.transitionDuration = `${ms}ms, .5s`; g.style.transform = `translate(${x}px,${y}px)`; later(ms, () => pose(id)); }
+function walk(id, x, y, ms) { const g = $(id); pose(id, "walk"); g.classList.toggle("left", x < g.at); g.at = x; g.style.opacity = 1; g.style.transitionDuration = `${ms * PACE}ms, .5s`; g.style.transform = `translate(${x}px,${y}px)`; later(ms, () => pose(id)); }
 function ping(id) { $(id).classList.add("ping"); later(2600, () => $(id).classList.remove("ping")); }
 function badge(id, who) { const b = $(id); on(id, !!who); if (!who) return; b.querySelector(".pic").innerHTML = `<svg viewBox="-62 -250 124 76" preserveAspectRatio="xMidYMax slice">${figure(who)}</svg>`; b.querySelector("b").textContent = STAFF[who].name; b.querySelector("span").textContent = STAFF[who].role; }
 function state(id, cls, title, text) { $(id).className = "state " + cls; $(id).innerHTML = `<b>${esc(title)}</b>${esc(text)}`; }
