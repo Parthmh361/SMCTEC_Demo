@@ -189,6 +189,21 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
 .flags .v { text-align:right; color:var(--soft) }
 .flags .yes { background:var(--miss); color:#fff; padding:12px 16px; border:0 }
 .flags .yes .v { color:#fff; font-weight:700 }
+/* revenue model */
+.deal { position:absolute; left:72px; top:176px; width:800px }
+.deal > b { display:block; font-size:210px; line-height:.95; letter-spacing:-.05em; color:var(--ok) }
+.deal > p { margin-top:12px; font-size:34px }
+.price { display:flex; justify-content:space-between; margin-top:64px; padding-bottom:12px; font-size:26px }
+.split { display:flex; height:96px; color:#fff; font-size:26px; font-weight:700 }
+.split span { display:flex; align-items:center; padding-left:22px; white-space:nowrap; overflow:hidden }
+.split .cost { background:var(--green) }
+.split .rest { width:0; background:var(--ok); transition:width 1.2s .3s ease-out }
+.on .split .rest { width:calc(100% * 995 / 1499) }
+.names { display:flex; margin-top:10px; color:var(--soft) }
+.parts { position:absolute; right:72px; top:176px; width:530px }
+.parts h3 { font-size:26px; margin-bottom:10px }
+.parts li { display:flex; justify-content:space-between; align-items:center; height:50px; border-bottom:1px solid var(--line); font-size:22px }
+.parts .sum { height:62px; border:0; border-top:2px solid var(--ink); font-size:26px; font-weight:700 }
 /* close */
 .cols { position:absolute; left:72px; right:72px; top:176px; display:grid; grid-template-columns:1fr 1fr; gap:88px }
 .cols h3 { font-size:34px; margin-bottom:14px }
@@ -288,6 +303,16 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
     <div><h3>The 5 moments</h3><div id="rows"></div><p class="small key"><span><i style="background:var(--ok)"></i>Done</span><span><i style="background:var(--miss)"></i>Missed</span><span><i style="background:#b9ccc4"></i>Could not be judged</span></p></div>
     <div><h3>Missed hand rub alerts, checked by a person</h3><ul class="flags" id="flags"></ul></div>
   </div>
+</section>
+
+<section class="scene" id="s-revenue" data-chapter="Revenue model" data-hold="13">
+  <div class="head"><h2>Revenue model</h2></div>
+  <div class="deal"><b>₹995</b><p>gross difference on every set sold</p>
+    <div class="price"><span>Proposed selling price, one set</span><b>₹1,499</b></div>
+    <div class="split"><span class="cost" style="width:calc(100% * 504 / 1499)">₹504</span><span class="rest">₹995</span></div>
+    <div class="names"><span style="width:calc(100% * 504 / 1499)">Component cost</span><span>Gross difference, 66% of the price</span></div></div>
+  <div class="parts"><h3>What is in one set</h3><ul id="parts"></ul></div>
+  <p class="small source">Component cost only, before assembly, installation and support</p>
 </section>
 
 <section class="scene dark" id="s-close" data-chapter="Next steps">
@@ -480,6 +505,10 @@ function moment(i) {
 $("again").onclick = () => show(cur);
 $("scores").innerHTML = [["Palm to palm", 87], ["Back of hands", 86], ["Between fingers", 71], ["Backs of fingers", 86], ["Thumbs", 86], ["Fingertips", 93]]      // runs/final/report.md, METC test set
   .map(([k, v]) => `<li><span>${k}</span><span class="track"><i data-w="${v}"></i></span><span class="v num">${v}</span></li>`).join("");
+
+/* ---------- revenue model: the price list of one set ---------- */
+const PARTS = [["RFID reader (RC522)", 90], ["RFID card", 12], ["IR obstacle sensor", 35], ["PIR motion sensor (HC-SR501)", 49], ["Load cell, 1 kg", 150], ["Load cell amplifier (HX711)", 50], ["Buzzer, 5 V", 13], ["LED indicator", 5], ["Ultrasonic sensor (HC-SR04)", 100]];
+$("parts").innerHTML = PARTS.map(([n, k]) => `<li><span>${n}</span><span class="num">₹${k}</span></li>`).join("") + `<li class="sum"><span>${PARTS.length} components</span><span class="num">₹${PARTS.reduce((a, p) => a + p[1], 0)}</span></li>`;
 
 /* ---------- dashboard: what the system logged on the recorded ward scenes (data/moments.js) ---------- */
 {
