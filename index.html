@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hand Hygiene Monitor</title>
-<meta name="claude:search" content="A guided presentation of a hospital hand hygiene monitor, told in an illustrated hospital: an introduction, the problem statement, a module at the wash basin, a module at the patient bed, the alert and the results. Plays by itself or scene by scene.">
+<meta name="claude:search" content="A guided presentation of a hospital hand hygiene monitor, told in an illustrated hospital: the problem statement, an introduction, a module at the wash basin, a module at the patient bed, the alert and the results. Plays by itself or scene by scene.">
 <style>
 /* VOICE work, shown on a projector to founders, executives and college directors
    IDEA one hospital in cross-section; the story walks through its rooms
@@ -98,9 +98,10 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
 .state.due { background:#f3b61f; color:#2b2000 }
 /* title */
 #s-title .room { left:600px; width:1000px }
-#s-title .words { position:absolute; left:0; top:0; bottom:0; width:660px; background:var(--green); color:#fff; padding:196px 64px 0 72px }
+#s-title .words { position:absolute; left:0; top:0; bottom:0; width:660px; background:var(--green); color:#fff; padding:112px 56px 0 72px }
 #s-title h1 { font-size:90px; line-height:.98; font-weight:700; letter-spacing:-.03em }
-#s-title p { margin-top:30px; font-size:28px; line-height:1.35; color:#d6e6e0 }
+#s-title h2 { margin-top:52px; font-size:26px; letter-spacing:0; color:#8be0bb }
+#s-title p { margin-top:12px; font-size:30px; line-height:1.36 }
 /* introduction: the team's three opening slides */
 #s-intro .hai { position:absolute; left:72px; top:150px; font-size:38px; color:var(--soft) }
 .counts { position:absolute; left:72px; right:72px; top:350px; display:grid; grid-template-columns:repeat(3,1fr); gap:56px }
@@ -112,9 +113,6 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
 .photos { position:absolute; inset:96px 72px; display:grid; grid-template-columns:repeat(3,1fr); gap:24px }
 .photos img { width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .9s }
 .photos img.on { opacity:1 }
-/* problem statement */
-#s-statement h2 { font-size:36px; color:#8be0bb }
-#s-statement p { position:absolute; left:72px; top:190px; width:1400px; font-size:68px; font-weight:600; line-height:1.2; letter-spacing:-.02em; text-wrap:balance }
 .source { position:absolute; left:72px; bottom:26px }
 /* solution */
 .wire { fill:none; stroke:var(--ok); stroke-width:5; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 1.1s ease-in-out }
@@ -163,6 +161,23 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
 .found b { display:block; font-size:36px; line-height:1.15; margin-bottom:6px }
 .again { margin-top:20px; color:var(--ok); font-weight:700 }
 .again:hover { text-decoration:underline }
+/* live test, in the shape of a phone */
+#s-live .stand { position:absolute; left:0; top:0; bottom:0; width:640px; background:var(--green) }
+#s-live .film { left:101px; top:32px; width:437px; height:776px; border-radius:14px; overflow:hidden }
+.told { position:absolute; left:728px; right:72px; top:190px }
+.told h2 { font-size:60px; margin-bottom:36px }
+.told li { padding:24px 0; border-top:1px solid var(--line); font-size:32px; line-height:1.3 }
+/* usp */
+.usp { position:absolute; left:72px; right:72px; top:128px; font-size:30px; color:var(--soft) }
+.versus { position:absolute; left:72px; top:212px; width:1456px; border-collapse:collapse; table-layout:fixed; font-size:26px }
+.versus th { padding:0 24px 18px; font-size:24px; line-height:1.25; font-weight:400; color:var(--soft); vertical-align:bottom }
+.versus td { height:86px; padding:0 24px; border-top:1px solid var(--line); text-align:center; color:var(--soft) }
+.versus tr > :first-child { width:590px; padding-left:0; text-align:left; color:var(--ink) }
+.versus th:last-child, .versus td:last-child { background:var(--green); color:#fff; font-weight:700 }
+.versus th:last-child { padding-top:18px; font-size:28px }
+.versus td:last-child { border-top-color:#2c6a60 }
+.versus svg { width:38px; height:38px; vertical-align:middle }
+.versus .all td { font-weight:700; border-top:2px solid var(--ink) }
 /* accuracy */
 .big { position:absolute; left:72px; top:178px; width:600px }
 .big > b { display:block; font-size:200px; line-height:.95; letter-spacing:-.05em; color:var(--ok) }
@@ -214,9 +229,9 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
 <body>
 <div id="stage">
 
-<section class="scene" id="s-title" data-chapter="">
+<section class="scene" id="s-title" data-chapter="Problem statement">
   <svg class="room" id="r-title" viewBox="300 -90 800 686" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-  <div class="words"><h1>Hand Hygiene Monitor</h1><p>It knows who cleaned their hands, whether every step was done, and when it was missed.</p></div>
+  <div class="words"><h1>Hand Hygiene Monitor</h1><h2>Problem statement</h2><p>How can we ensure that healthcare workers follow proper hand hygiene practices at the right time, especially during patient interactions, without compromising patient privacy?</p></div>
 </section>
 
 <section class="scene" id="s-intro" data-chapter="Introduction" data-hold="11">
@@ -229,11 +244,6 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
 
 <section class="scene" id="s-photos" data-chapter="Introduction" data-hold="7">
   <div class="photos"><img src="images/wash1.jpg" alt="Soapy hands under a tap" style="object-position:32% 50%"><img src="images/wash2.jpg" alt="Hands rinsed over a basin" style="object-position:50% 50%"><img src="images/wash3.jpg" alt="Hands rubbed together at a basin" style="object-position:46% 50%"></div>
-</section>
-
-<section class="scene dark" id="s-statement" data-chapter="Problem statement" data-hold="13">
-  <div class="head"><h2>Problem statement</h2></div>
-  <p>How can we ensure that healthcare workers follow proper hand hygiene practices at the right time, especially during patient interactions, without compromising patient privacy?</p>
 </section>
 
 <section class="scene" id="s-solution" data-chapter="Solution" data-hold="14">
@@ -262,6 +272,11 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
   <div class="film" style="width:840px;height:630px"><video playsinline muted preload="auto"></video><div class="none">videos/not_done_properly.mp4 is missing</div></div>
   <p class="under small" style="top:788px">Recorded hand wash with the system's own result, shown at twice the speed</p>
   <div class="beside" style="width:568px"><h3></h3><ol class="steps"></ol><div class="verdict bad"><b></b><span></span></div></div>
+</section>
+
+<section class="scene" id="s-live" data-chapter="Wash station">
+  <div class="stand"></div><div class="film"><video playsinline muted preload="auto"></video><div class="none">videos/live_test.mp4 is missing</div></div>
+  <div class="told"><h2>Live test on a phone</h2><ul><li>Runs in the phone's browser</li><li>Names the step while it happens</li><li>Ticks off each step and shows what comes next</li><li>Warns when a movement is not one of the steps</li></ul></div>
 </section>
 
 <section class="scene" id="s-accuracy" data-chapter="Wash station" data-hold="15">
@@ -303,6 +318,13 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
     <div><h3>The 5 moments</h3><div id="rows"></div><p class="small key"><span><i style="background:var(--ok)"></i>Done</span><span><i style="background:var(--miss)"></i>Missed</span><span><i style="background:#b9ccc4"></i>Could not be judged</span></p></div>
     <div><h3>Missed hand rub alerts, checked by a person</h3><ul class="flags" id="flags"></ul></div>
   </div>
+</section>
+
+<section class="scene" id="s-usp" data-chapter="USP" data-hold="15">
+  <div class="head"><h2>One system for every step and all 5 moments</h2></div>
+  <p class="usp">We trained our model to recognise all 5 moments. No existing system we found does all of this together.</p>
+  <table class="versus" id="versus"></table>
+  <p class="small source">From published reviews of hand hygiene monitoring (2013, 2021) and product studies. Badge reading and the bed alert are the next parts we build.</p>
 </section>
 
 <section class="scene" id="s-revenue" data-chapter="Revenue model" data-hold="13">
@@ -441,6 +463,7 @@ const SCENES = {
       [12100, () => read("nurse")], [13700, () => wash("p-nu")]]);
   },
   "s-accuracy"() { document.querySelectorAll("#scores i").forEach(b => { b.style.width = 0; later(250, () => b.style.width = b.dataset.w + "%"); }); },
+  "s-live"() { run($("s-live"), "videos/live_test.mp4", [], () => onward(3)); },
   "s-ward"() {
     const area = (n, c) => ["a1", "a2"].forEach((a, i) => $(a).setAttribute("class", "area " + (i + 1 === n ? c : "")));
     badge("id2", "doctor"); area(0); on("gel", false); stand("w-dr", -30, 486); state("st2", "", "On the way", "Hands washed at the wash station");
@@ -505,6 +528,11 @@ function moment(i) {
 $("again").onclick = () => show(cur);
 $("scores").innerHTML = [["Palm to palm", 87], ["Back of hands", 86], ["Between fingers", 71], ["Backs of fingers", 86], ["Thumbs", 86], ["Fingertips", 93]]      // runs/final/report.md, METC test set
   .map(([k, v]) => `<li><span>${k}</span><span class="track"><i data-w="${v}"></i></span><span class="v num">${v}</span></li>`).join("");
+
+/* ---------- usp: what each kind of system covers ---------- */
+$("versus").innerHTML = `<tr><th></th><th>Badge and door systems</th><th>Wash basin cameras</th><th>Hand Hygiene Monitor</th></tr>` + [["Knows who is cleaning their hands", 1, "", 1], ["Checks every hand wash step", "", 1, 1],
+  ["Follows all 5 moments at the bed", "Some moments", "", 1], ["Alerts when a hand rub is missed", "Some products", "", 1], ["Everything in one system", "", "", 1]]
+  .map((row, i) => `<tr${i === 4 ? ' class="all"' : ""}>${row.map(x => `<td>${x === 1 ? TICK.replace("<svg", '<svg role="img" aria-label="Yes"') : x || "No"}</td>`).join("")}</tr>`).join("");
 
 /* ---------- revenue model: the price list of one set ---------- */
 const PARTS = [["RFID reader (RC522)", 90], ["RFID card", 12], ["IR obstacle sensor", 35], ["PIR motion sensor (HC-SR501)", 49], ["Load cell, 1 kg", 150], ["Load cell amplifier (HX711)", 50], ["Buzzer, 5 V", 13], ["LED indicator", 5], ["Ultrasonic sensor (HC-SR04)", 100]];
