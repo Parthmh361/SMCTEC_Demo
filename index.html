@@ -473,7 +473,6 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
   <button class="ctl" id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
   <button class="ctl" id="play" aria-label="Play the whole story"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></button>
   <button class="ctl" id="next" aria-label="Next scene"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
-  <button class="ctl" id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16 8.5q3 3.5 0 7M18.5 6q5 6 0 12" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
   <button class="ctl" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
 </div></nav>
 </div>
@@ -574,14 +573,6 @@ function walk(id, x, y, ms) { const g = $(id); pose(id, "walk"); g.classList.tog
 function ping(id) { $(id).classList.add("ping"); later(2600, () => $(id).classList.remove("ping"), "tidy"); }
 function badge(id, who) { const b = $(id); on(id, !!who); if (!who) return; b.querySelector(".pic").innerHTML = `<svg viewBox="-62 -250 124 76" preserveAspectRatio="xMidYMax slice">${figure(who)}</svg>`; b.querySelector("b").textContent = STAFF[who].name; b.querySelector("span").textContent = STAFF[who].role; }
 function state(id, cls, title, text) { $(id).className = "state " + cls; $(id).innerHTML = `<b>${esc(title)}</b>${esc(text)}`; }
-let quiet = false, ear = null;
-function beep() {
-  if (quiet || skipTime !== null) return;
-  try {
-    ear = ear || new AudioContext();
-    for (const k of [0, .22]) { const o = ear.createOscillator(), g = ear.createGain(), t = ear.currentTime + k; o.frequency.value = 1760; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + .14); o.connect(g).connect(ear.destination); o.start(t); o.stop(t + .15); }
-  } catch (e) {}
-}
 
 /* ---------- scenes ---------- */
 const oneByOne = (parts, every) => document.querySelectorAll(parts).forEach((p, i) => { p.classList.remove("on"); later(500 + i * every, () => p.classList.add("on")); });
@@ -628,7 +619,7 @@ const SCENES = {
   "s-missed"() {
     const c = CLIPS.missed, li = [...$("chain").children];
     li.forEach(l => l.classList.remove("on")); on("found", false); $("found").querySelector("span").textContent = c.why;
-    run($("s-missed"), c.file, [[Math.max(0, c.at - 1.2), () => li[0].classList.add("on")], [c.at, () => li[1].classList.add("on")], [c.judged - 1, () => li[2].classList.add("on")], [c.judged, () => { on("found", true); beep(); }]], () => onward(5));
+    run($("s-missed"), c.file, [[Math.max(0, c.at - 1.2), () => li[0].classList.add("on")], [c.at, () => li[1].classList.add("on")], [c.judged - 1, () => li[2].classList.add("on")], [c.judged, () => on("found", true)]], () => onward(5));
   },
   "s-alert"() {
     const area = c => $("a3").setAttribute("class", "area " + c);
@@ -652,7 +643,7 @@ function rub(s) {
     tick(); rows.forEach((li, i) => { li.classList.remove("now"); if (r.steps_missed.includes(i + 1)) { li.className = "miss"; li.querySelector(".t").textContent = "missed"; } });
     out.querySelector("b").textContent = good ? "Passed" : "Not complete";
     out.querySelector("span").textContent = good ? `${Math.round(r.duration_s)} seconds, every step done` : cap(r.steps_missed.map(k => STEPS[k - 1]).join(", ")) + " missed";
-    out.classList.add("on"); if (!good) beep(); onward(5);
+    out.classList.add("on"); onward(5);
   };
   run(s, `videos/${s.dataset.rub}.mp4`, [], end, tick, SPEED);
 }
@@ -752,7 +743,6 @@ $("play").onclick = () => { setPlay(!playing); if (playing) show(cur || 1); };
 $("prev").onclick = () => show(cur - 1);
 const forward = () => skip() || show(cur + 1);
 $("next").onclick = forward;
-$("sound").onclick = () => { quiet = !quiet; $("sound").setAttribute("aria-pressed", !quiet); $("sound").querySelector(".w").style.opacity = quiet ? 0 : 1; };
 $("full").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 document.onkeydown = e => {
   if (["ArrowRight", "PageDown"].includes(e.key)) forward();
