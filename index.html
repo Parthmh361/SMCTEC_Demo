@@ -72,17 +72,12 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
 .area.due { fill:rgba(224,161,0,.18); stroke:var(--due); stroke-dasharray:none }
 .area.miss { fill:rgba(207,48,38,.16); stroke:var(--miss); stroke-dasharray:none }
 .ecg { stroke-dasharray:60 12; animation:ecg 2s linear infinite }
-.horn path { fill:none; stroke:var(--miss); stroke-width:5; stroke-linecap:round; opacity:0 }
-.horn .lamp { fill:#4b615b }
-.horn.beep .lamp { fill:#ff4a3d }
-.horn.beep path { animation:wave .45s ease-out 2 }
 @keyframes bob { to { transform:translateY(-3px) } }
 @keyframes swing { from { transform:rotate(var(--a,25deg)) } to { transform:rotate(calc(-1 * var(--a,25deg))) } }
 @keyframes rubbing { from { transform:rotate(-46deg) } to { transform:rotate(-62deg) } }
 @keyframes drops { to { stroke-dashoffset:-12 } }
 @keyframes ring { from { transform:scale(1); opacity:.9 } to { transform:scale(5); opacity:0 } }
 @keyframes ecg { to { stroke-dashoffset:-72 } }
-@keyframes wave { 0%,100% { opacity:0 } 40% { opacity:1 } }
 /* staff badge and status, on the wall at the right */
 .side { position:absolute; right:56px; top:150px; width:306px }
 .id { background:#fff; border-radius:12px; overflow:hidden; border:1px solid var(--line); transform:translateY(-30px); opacity:0; transition:transform .5s, opacity .4s }
@@ -269,7 +264,7 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
 .cols { position:absolute; left:72px; right:72px; top:176px; display:grid; grid-template-columns:1fr 1fr; gap:88px }
 .cols h3 { font-size:34px; margin-bottom:14px }
 .cols li { padding:19px 0; border-top:1px solid #2c6a60; font-size:25px; line-height:1.35 }
-@media (prefers-reduced-motion:reduce) { .walk *, .wash *, .run *, .rfid *, .ecg, .horn path { animation:none !important } .who, .leaf, .wire { transition:none !important } }
+@media (prefers-reduced-motion:reduce) { .walk *, .wash *, .run *, .rfid *, .ecg { animation:none !important } .who, .leaf, .wire { transition:none !important } }
 </style>
 </head>
 <body>
@@ -303,7 +298,7 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
   <div class="head"><h2>One system, two modules</h2></div>
   <div class="mod part" data-s="2" style="left:72px"><span>Module 1</span><h3>Wash station</h3><p>Who is washing, and is every step done?</p></div>
   <div class="mod part" data-s="4" style="left:1096px"><span>Module 2</span><h3>Patient bed</h3><p>Who is at the bed, and were their hands clean at the right moment?</p></div>
-  <div class="then part" data-s="5">Something missed? A beep at the bed, an alert to the ward admin, an entry on the dashboard.</div>
+  <div class="then part" data-s="5">Something missed? An alert at the nurse station and an entry on the dashboard.</div>
 </section>
 
 <section class="scene" id="s-station" data-chapter="Wash station" data-hold="18">
@@ -359,8 +354,8 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
 </section>
 
 <section class="scene" id="s-alert" data-chapter="Alert" data-hold="15">
-  <svg class="room" id="r-alert" viewBox="0 -90 1300 686" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The buzzer at bed 1 beeps, the doctor goes back to rub hands, and the ward admin sees the alert on a screen"></svg>
-  <div class="head"><h2>A soft beep at the bed, an alert to the ward admin</h2></div>
+  <svg class="room" id="r-alert" viewBox="0 -90 1300 686" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The nurse station screen shows an alert, and the doctor goes back to rub hands"></svg>
+  <div class="head"><h2>Nurse station alerts</h2></div>
 </section>
 
 <section class="scene" id="s-board" data-chapter="Dashboard" data-hold="18">
@@ -495,7 +490,7 @@ const TICK = '<svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7" fill="none
 const STAFF = {
   doctor: { name:"Dr. Arjun Rao", role:"Ward doctor, badge 0427" },
   nurse:  { name:"Meera Joshi", role:"Ward nurse, badge 0471" },
-  admin:  { name:"Kavita Nair", role:"Ward admin" },
+  admin:  { name:"Kavita Nair", role:"Charge nurse, nurse station" },
 };
 
 /* ---------- people: drawn facing right, feet at 0,0, about 240 high ---------- */
@@ -545,11 +540,10 @@ $("r-solution").innerHTML = room(-100, 1400) + `<g transform="translate(-330 0)"
 $("r-station").innerHTML = room(0, 1300) + door("door") + plant(231) + sink("sink", 60) + sign(546, 34, 150, "Wash station") + reader("q3", 710, 226) + exit + person("p-nu") + person("p-dr");
 $("r-ward").innerHTML = room(0, 1300) + bed(180, "Bed 1", "a1", ...ONE) + reader("q4", 162, 210) + bed(690, "Bed 2", "a2", ...TWO) + reader("q5", 672, 210) + ceiling(812) + gel("gel", 572) + person("w-dr");
 $("r-alert").innerHTML = room(0, 1300) + bed(180, "Bed 1", "a3", ...ONE) + reader("q6", 162, 210) + gel("gel2", 620)
-  + `<g id="horn" class="horn" transform="translate(268 206)"><rect x="-22" y="-26" width="44" height="52" rx="8" fill="${G}"/><circle class="lamp" r="12"/><path d="M34 -14 q10 14 0 28"/><path d="M48 -24 q18 24 0 48"/><path d="M-34 -14 q-10 14 0 28"/><path d="M-48 -24 q-18 24 0 48"/></g>`
   + `<rect x="776" y="36" width="524" height="364" fill="#dfeae5"/><rect x="776" y="36" width="524" height="10" fill="#8fa9a0"/><rect x="770" y="36" width="14" height="564" fill="#8fa9a0"/>`
-  + `<rect x="934" y="84" width="326" height="206" rx="6" fill="${G}"/><rect x="944" y="94" width="306" height="186" fill="#fff"/><text x="962" y="124" style="font-size:17px;fill:#4b615b">Ward 3, alerts</text><g id="note" class="part"><rect x="944" y="140" width="306" height="140" fill="#cf3026"/><text x="962" y="180" style="font-size:26px;font-weight:700;fill:#fff">Hand rub missed</text><text x="962" y="214" style="font-size:20px;fill:#fff">${STAFF.doctor.name}</text><text x="962" y="244" style="font-size:20px;fill:#fff">From Bed 2 to Bed 1</text></g>`
+  + `<rect x="934" y="84" width="326" height="206" rx="6" fill="${G}"/><rect x="944" y="94" width="306" height="186" fill="#fff"/><text x="962" y="124" style="font-size:17px;fill:#4b615b">Nurse station, Ward 3</text><g id="note" class="part"><rect x="944" y="140" width="306" height="140" fill="#cf3026"/><text x="962" y="180" style="font-size:26px;font-weight:700;fill:#fff">Hand rub missed</text><text x="962" y="214" style="font-size:20px;fill:#fff">${STAFF.doctor.name}</text><text x="962" y="244" style="font-size:20px;fill:#fff">From Bed 2 to Bed 1</text></g>`
   + person("a-ad") + `<rect x="934" y="352" width="316" height="14" rx="3" fill="#86a097"/><rect x="948" y="366" width="288" height="86" fill="#fbfdfc" stroke="#9db4ab" stroke-width="2"/><text x="1092" y="404" style="font-size:20px;font-weight:700;text-anchor:middle">${STAFF.admin.name}</text><text x="1092" y="430" style="font-size:17px;text-anchor:middle;fill:#4b615b">${STAFF.admin.role}</text>` + person("a-dr");
-for (const [id, kind] of [["t-dr", "doctor"], ["o-dr", "doctor"], ["p-dr", "doctor"], ["p-nu", "nurse"], ["w-dr", "doctor"], ["a-dr", "doctor"], ["a-ad", "admin"]]) $(id).innerHTML = `<g class="flip">${figure(kind)}</g>`;
+for (const [id, kind] of [["t-dr", "doctor"], ["o-dr", "doctor"], ["p-dr", "doctor"], ["p-nu", "nurse"], ["w-dr", "doctor"], ["a-dr", "doctor"], ["a-ad", "nurse"]]) $(id).innerHTML = `<g class="flip">${figure(kind)}</g>`;
 
 /* ---------- moving the people ---------- */
 let acts = [], film = null, skipTime = null;                    // steps still to come; how to finish the video that plays; the clock while skipping
@@ -638,8 +632,8 @@ const SCENES = {
   },
   "s-alert"() {
     const area = c => $("a3").setAttribute("class", "area " + c);
-    area(""); on("note", false); on("gel2", false); $("horn").classList.remove("beep"); stand("a-dr", 720, 488); stand("a-ad", 876, 478);
-    act([[600, () => walk("a-dr", 420, 488, 2300)], [2700, () => area("miss")], [3000, () => { $("horn").classList.add("beep"); beep(); }], [4300, () => on("note", true)], [4600, () => $("horn").classList.remove("beep")],
+    area(""); on("note", false); on("gel2", false); stand("a-dr", 720, 488); stand("a-ad", 876, 478);
+    act([[600, () => walk("a-dr", 420, 488, 2300)], [2700, () => area("miss")], [3000, () => on("note", true)],
       [5400, () => walk("a-dr", 574, 488, 1200)], [6800, () => { pose("a-dr", "wash"); on("gel2", true); }], [9600, () => { on("gel2", false); area(""); walk("a-dr", 400, 488, 1300); }], [11000, () => { area("in"); pose("a-dr", "reach"); }]]);
   },
 };
