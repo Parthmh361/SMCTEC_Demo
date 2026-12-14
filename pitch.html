@@ -1,0 +1,1168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hand Hygiene Monitor · Seed funding request</title>
+<meta name="claude:search" content="A guided presentation of a hospital hand hygiene monitor, told in an illustrated hospital: an introduction, the problem statement, a module at the wash basin, a module at the patient bed, the alert and the results. Plays by itself or scene by scene.">
+<style>
+/* VOICE work, shown on a projector to founders, executives and college directors
+   IDEA one hospital in cross-section; the story walks through its rooms
+   PICTURE the drawn rooms with staff and patients, then the real camera recordings
+   COLOUR surgical green, white, pale mint walls; amber = hand rub due, red = missed, nothing else is red
+   TYPE Atkinson Hyperlegible, made for legibility
+   LAYOUT a fixed 1600 x 900 stage scaled to the screen, one idea per scene, chapters along the bottom */
+@font-face { font-family:Atkinson; src:url(font.woff2) format("woff2"); font-weight:200 800 }
+:root { --green:#0b3f3a; --mint:#e6f1ec; --line:#cfdcd6; --ink:#10231f; --soft:#4b615b; --ok:#0e7a55; --due:#c98a00; --miss:#cf3026 }
+* { box-sizing:border-box; min-width:0 }
+html,body { height:100%; margin:0; overflow:hidden; background:var(--green) }
+body { font:400 24px/1.4 Atkinson,"Segoe UI",system-ui,sans-serif; color:var(--ink) }
+h1,h2,h3,p,ol,ul { margin:0; padding:0 }
+ol,ul { list-style:none }
+#stage { position:absolute; left:50%; top:50%; width:1600px; height:900px; transform-origin:0 0; overflow:hidden; background:#fff }
+.scene { position:absolute; inset:0 0 60px; background:#fff; opacity:0; visibility:hidden; transition:opacity .5s, visibility .5s }
+.scene.on { opacity:1; visibility:visible }
+.scene.dark { background:var(--green); color:#fff }
+h2 { font-size:46px; font-weight:650; line-height:1.1; letter-spacing:-.015em }
+.head { position:absolute; left:72px; top:52px; right:72px }
+.small { font-size:18px; color:var(--soft) }
+.dark .small { color:#b7d0c8 }
+.num { font-variant-numeric:tabular-nums }
+button { font:inherit; color:inherit; cursor:pointer; border:0; background:none; padding:0 }
+button:focus-visible { outline:3px solid #e0a100; outline-offset:3px; border-radius:3px }
+/* chapters */
+nav { position:absolute; left:0; right:0; bottom:0; height:60px; display:flex; align-items:center; padding:0 40px 0 72px; background:#fff; border-top:1px solid var(--line); font-size:18px }
+nav ol { display:flex; gap:38px; flex:1 }
+nav li button { height:60px; color:var(--soft); border-top:4px solid transparent; border-bottom:4px solid transparent }
+nav li button:hover { color:var(--ink) }
+nav li.on button { color:var(--ink); font-weight:700; border-bottom-color:var(--ok) }
+nav .group { display:flex; gap:6px }
+nav .ctl { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; color:var(--green) }
+nav .ctl:hover { background:var(--mint) }
+nav .ctl svg { width:24px; height:24px }
+.still * { transition:none !important }
+/* drawn rooms: people are built by figure(), moved by walk(), posed by a class */
+.room { position:absolute; inset:0; width:100%; height:100%; display:block }
+svg text { font-family:inherit; fill:var(--ink) }
+svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
+.who { transition:transform 1s linear, opacity .5s }
+.left .flip { transform:scaleX(-1) }
+.arm, .fore { transition:transform .35s }
+.walk .body { animation:bob .25s ease-in-out infinite alternate }
+.walk .leg, .walk .arm { animation:swing .5s ease-in-out infinite alternate }
+.walk .leg.b, .walk .arm.f { animation-direction:alternate-reverse }
+.walk .arm { --a:18deg }
+.wash .arm { transform:rotate(-30deg) }
+.wash .fore { transform:rotate(-54deg) }
+.wash .fore.f { animation:rubbing .3s ease-in-out infinite alternate }
+.reach .arm.f { transform:rotate(-52deg) }
+.reach .fore.f { transform:rotate(-14deg) }
+.leaf { transition:transform .4s ease-in-out }
+.open .leaf { transform:scaleX(.16) }
+.run { opacity:0; transition:opacity .3s }
+.on > .run { opacity:1 }
+.run .drops { stroke-dasharray:7 5; animation:drops .35s linear infinite }
+.rfid circle { fill:none; stroke:var(--ok); stroke-width:3; opacity:0; transform-box:fill-box; transform-origin:center }
+.rfid .led { fill:#8aa39b; stroke:none; opacity:1 }
+.rfid.ping .ring { animation:ring 1.6s ease-out infinite }
+.rfid.ping .ring + .ring { animation-delay:.5s }
+.rfid.ping .led { fill:#3ddc91 }
+.area { fill:rgba(11,63,58,.04); stroke:#86a79d; stroke-width:2; stroke-dasharray:8 7; transition:all .4s }
+.area.in { fill:rgba(14,122,85,.14); stroke:var(--ok); stroke-dasharray:none }
+.area.due { fill:rgba(224,161,0,.18); stroke:var(--due); stroke-dasharray:none }
+.area.miss { fill:rgba(207,48,38,.16); stroke:var(--miss); stroke-dasharray:none }
+.ecg { stroke-dasharray:60 12; animation:ecg 2s linear infinite }
+@keyframes bob { to { transform:translateY(-3px) } }
+@keyframes swing { from { transform:rotate(var(--a,25deg)) } to { transform:rotate(calc(-1 * var(--a,25deg))) } }
+@keyframes rubbing { from { transform:rotate(-46deg) } to { transform:rotate(-62deg) } }
+@keyframes drops { to { stroke-dashoffset:-12 } }
+@keyframes ring { from { transform:scale(1); opacity:.9 } to { transform:scale(5); opacity:0 } }
+@keyframes ecg { to { stroke-dashoffset:-72 } }
+/* staff badge and status, on the wall at the right */
+.side { position:absolute; right:56px; top:150px; width:306px }
+.id { background:#fff; border-radius:12px; overflow:hidden; border:1px solid var(--line); transform:translateY(-30px); opacity:0; transition:transform .5s, opacity .4s }
+.id.on { transform:none; opacity:1 }
+.id .top { height:38px; background:var(--green); display:grid; place-items:center }
+.id .top::after { content:""; width:64px; height:9px; border-radius:5px; background:#fff }
+.id .pic { height:176px; background:#d5e5de }
+.id .pic svg { display:block; width:100%; height:100% }
+.id .txt { padding:14px 20px 16px; font-size:20px; color:var(--soft) }
+.id b { display:block; font-size:27px; line-height:1.2; color:var(--ink) }
+.state { margin-top:16px; padding:16px 20px; border-radius:12px; background:#fff; border:1px solid var(--line); font-size:20px; line-height:1.3; transition:background .3s, color .3s; min-height:112px }
+.state b { display:block; font-size:26px; margin-bottom:4px }
+.state.ok { background:var(--ok); color:#fff }
+.state.due { background:#f3b61f; color:#2b2000 }
+/* title */
+#s-title .room { left:600px; width:1000px }
+#s-title .words { position:absolute; left:0; top:0; bottom:0; width:660px; background:var(--green); color:#fff; padding:196px 64px 0 72px }
+#s-title h1 { font-size:90px; line-height:.98; font-weight:700; letter-spacing:-.03em }
+#s-title p { margin-top:30px; font-size:28px; line-height:1.35; color:#d6e6e0 }
+/* introduction: the team's three opening slides */
+#s-intro .hai { position:absolute; left:72px; top:150px; font-size:38px; color:var(--soft) }
+.counts { position:absolute; left:72px; right:72px; top:350px; display:grid; grid-template-columns:repeat(3,1fr); gap:56px }
+.counts li { border-top:3px solid var(--green); padding-top:30px; font-size:34px; line-height:1.3; opacity:0; transform:translateY(18px); transition:opacity .45s, transform .45s }
+.counts li.on { opacity:1; transform:none }
+.counts b { display:block; margin-bottom:14px; font-size:86px; line-height:1; letter-spacing:-.04em; color:var(--green); white-space:nowrap }
+#s-question { display:grid; align-items:center; padding:0 72px }
+#s-question h2 { max-width:1300px; font-size:120px; line-height:1.02; letter-spacing:-.035em; color:var(--miss) }
+.photos { position:absolute; inset:96px 72px; display:grid; grid-template-columns:repeat(3,1fr); gap:24px }
+.photos img { width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .6s }
+.photos img.on { opacity:1 }
+/* problem statement */
+#s-statement h2 { font-size:36px; color:#8be0bb }
+#s-statement p { position:absolute; left:72px; top:190px; width:1400px; font-size:68px; font-weight:600; line-height:1.2; letter-spacing:-.02em; text-wrap:balance }
+.source { position:absolute; left:72px; bottom:26px }
+/* solution */
+.wire { fill:none; stroke:var(--ok); stroke-width:5; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset .7s ease-in-out }
+.wire.on { stroke-dashoffset:0 }
+.part { opacity:0; transition:opacity .45s }
+.part.on { opacity:1 }
+.tip { fill:none; stroke:var(--ok); stroke-width:5; stroke-linecap:round; stroke-linejoin:round }
+.mod { position:absolute; top:142px; width:432px }
+.mod span { display:block; color:var(--ok); font-weight:700 }
+.mod h3 { font-size:38px; line-height:1.15; font-weight:700; margin-bottom:6px }
+.then { position:absolute; left:0; right:0; bottom:0; height:92px; background:var(--green); color:#fff; display:grid; place-items:center; font-size:26px }
+/* recordings */
+.film { position:absolute; left:72px; top:146px; background:#10231f }
+.film video { display:block; width:100%; height:100%; object-fit:cover }
+.film .none { position:absolute; inset:0; display:none; place-items:center; color:#fff }
+.film.lost .none { display:grid }
+.beside { position:absolute; right:72px; top:140px }
+.beside h3 { font-size:30px; line-height:1.2 }
+.under { position:absolute; left:72px }
+.steps { margin-top:10px }
+.steps li { display:grid; grid-template-columns:42px 1fr 90px; align-items:center; height:70px; border-bottom:1px solid var(--line); position:relative }
+.steps i { position:absolute; left:0; bottom:-2px; height:3px; width:0; background:var(--ok); transition:width .3s }
+.steps .t { text-align:right; color:var(--soft) }
+.steps svg, .list svg { width:28px; height:28px; opacity:0; color:var(--ok) }
+.steps .done svg { opacity:1 }
+.steps .now { font-weight:700 }
+.steps .miss, .steps .miss .t { color:var(--miss); font-weight:700 }
+.verdict { margin-top:28px; opacity:0; transition:opacity .5s }
+.verdict.on { opacity:1 }
+.verdict b { display:block; font-size:52px; line-height:1.1; color:var(--ok) }
+.verdict.bad b { color:var(--miss) }
+.list li { border-bottom:1px solid var(--line) }
+.list button { display:grid; grid-template-columns:34px 1fr 30px; align-items:center; width:100%; padding:20px 0; text-align:left; color:var(--soft) }
+.list button:hover { color:var(--ink) }
+.list .on button { color:var(--ink); font-weight:700 }
+.list .ok svg { opacity:1 }
+.list .now { grid-column:2/4; font-weight:400; font-size:22px; height:0; overflow:hidden; opacity:0; transition:height .3s, opacity .3s }
+.list .on .now { height:38px; opacity:1 }
+.list .now.good { color:var(--ok); font-weight:700 }
+.list .now.due { color:#8a5e00; font-weight:700 }
+.chain li { padding:18px 0; border-bottom:1px solid var(--line); opacity:.25; transition:opacity .4s; color:var(--soft) }
+.chain li.on { opacity:1 }
+.chain b { display:block; font-size:27px; color:var(--ink) }
+.found { margin-top:24px; padding:22px 24px; background:var(--miss); color:#fff; opacity:0; transition:opacity .3s; font-size:22px; line-height:1.35 }
+.found.on { opacity:1 }
+.found b { display:block; font-size:36px; line-height:1.15; margin-bottom:6px }
+.again { margin-top:20px; color:var(--ok); font-weight:700 }
+.again:hover { text-decoration:underline }
+/* live test: each video in its own shape */
+.pair { position:absolute; left:0; right:0; top:120px; height:692px; display:flex; justify-content:center; gap:150px }
+.pair video { display:block; height:100%; width:auto; border-radius:14px }
+/* usp */
+.usp { position:absolute; left:72px; right:72px; top:128px; font-size:30px; color:var(--soft) }
+.versus { position:absolute; left:72px; top:212px; width:1456px; border-collapse:collapse; table-layout:fixed; font-size:26px }
+.versus th { padding:0 24px 18px; font-size:24px; line-height:1.25; font-weight:400; color:var(--soft); vertical-align:bottom }
+.versus td { height:86px; padding:0 24px; border-top:1px solid var(--line); text-align:center; color:var(--soft) }
+.versus tr > :first-child { width:590px; padding-left:0; text-align:left; color:var(--ink) }
+.versus th:last-child, .versus td:last-child { background:var(--green); color:#fff; font-weight:700 }
+.versus th:last-child { padding-top:18px; font-size:28px }
+.versus td:last-child { border-top-color:#2c6a60 }
+.versus svg { width:38px; height:38px; vertical-align:middle }
+.versus .all td { font-weight:700; border-top:2px solid var(--ink) }
+/* accuracy */
+.big { position:absolute; left:72px; top:178px; width:600px }
+.big > b { display:block; font-size:200px; line-height:.95; letter-spacing:-.05em; color:var(--ok) }
+.big .two { display:grid; grid-template-columns:150px 1fr; gap:24px; align-items:center; margin-top:40px; padding-top:30px; border-top:1px solid var(--line) }
+.big .two b { font-size:64px; line-height:1; letter-spacing:-.03em }
+.bars { position:absolute; right:72px; top:196px; width:770px }
+.bars h3 { font-size:24px; margin-bottom:14px }
+.bars li { display:grid; grid-template-columns:200px 1fr 46px; gap:16px; align-items:center; height:62px }
+.bars .track { height:28px; background:var(--mint) }
+.bars .track i { display:block; height:100%; width:0; background:var(--ok); transition:width .7s ease-out }
+.bars .v { font-weight:700; text-align:right }
+.foot { position:absolute; left:72px; right:72px; bottom:40px; padding-top:22px; border-top:1px solid var(--line) }
+/* dashboard: reports for each level */
+.tag { position:absolute; right:72px; top:60px; padding:6px 16px; border:1px solid var(--line); border-radius:20px; font-size:18px; color:var(--soft) }
+.dash { position:absolute; left:72px; right:72px; top:150px; bottom:84px; display:grid; grid-template-columns:240px 420px 1fr; gap:32px }
+.dash h3 { font-size:21px; font-weight:600; color:var(--soft); margin-bottom:10px }
+.dash li button { width:100%; display:grid; grid-template-columns:1fr auto; column-gap:12px; align-items:center; text-align:left; padding:12px 16px; border-bottom:1px solid var(--line) }
+.dash li button:hover { background:var(--mint) }
+.dash li button[aria-pressed="true"] { background:var(--green); color:#fff }
+.dash li b { font-size:25px }
+.dash li small { grid-row:2; font-size:18px; color:var(--soft) }
+.dash li .v { grid-row:1/3; grid-column:2; font-size:26px; font-weight:700 }
+.dash [aria-pressed="true"] small { color:#b7d0c8 }
+.dash .low { color:var(--miss) }
+.dash [aria-pressed="true"] .low { color:#ffb3ad }
+.report { background:var(--mint); padding:26px 34px }
+.report h4 { margin:0; font-size:32px; line-height:1.1 }
+.report .who { font-size:20px; color:var(--soft) }
+.score { display:flex; align-items:baseline; gap:18px; margin:14px 0 10px }
+.score b { font-size:80px; line-height:1; letter-spacing:-.03em; color:var(--ok) }
+.score span { font-size:21px; color:var(--soft) }
+.mrow { display:grid; grid-template-columns:280px 1fr 96px; gap:14px; align-items:center; height:48px; font-size:20px }
+.mrow .track { display:flex; height:22px; background:#fff }
+.mrow .track i { background:var(--ok) }
+.mrow .track u { background:var(--miss) }
+.mrow .v { text-align:right; color:var(--soft) }
+.washline { margin-top:12px; padding-top:12px; border-top:1px solid var(--line); font-size:21px }
+.hint { display:grid; place-items:center; height:100%; font-size:24px; color:var(--soft) }
+/* business: price, costs, market, partners */
+.deal { position:absolute; left:72px; top:170px; width:820px }
+.deal > b { display:block; font-size:210px; line-height:.95; letter-spacing:-.05em; color:var(--ok) }
+.deal > p { margin-top:10px; font-size:34px }
+.deal > p span { color:var(--soft) }
+.split { display:flex; height:96px; margin-top:70px; color:#fff; font-size:26px; font-weight:700 }
+.split span { display:flex; align-items:center; padding-left:22px; white-space:nowrap; overflow:hidden }
+.split .cost { background:var(--green) }
+.split .rest { width:0; background:var(--ok); transition:width .8s .2s ease-out }
+.on .split .rest { width:calc(100% * 749 / 999) }
+.names { display:flex; margin-top:10px; color:var(--soft) }
+.gets { position:absolute; right:72px; top:190px; width:520px }
+.gets h3, .costs h3 { font-size:26px; margin-bottom:10px }
+.gets li { padding:22px 0; border-bottom:1px solid var(--line); font-size:30px }
+.costs { position:absolute; left:72px; right:72px; top:170px; display:grid; grid-template-columns:1fr 1fr; gap:96px }
+.costs li { display:flex; justify-content:space-between; align-items:center; height:58px; border-bottom:1px solid var(--line); font-size:24px }
+.costs .sum { height:74px; border:0; border-top:2px solid var(--ink); font-size:32px; font-weight:700 }
+.costs .also { color:var(--soft) }
+.tiers { position:absolute; left:72px; right:72px; top:170px }
+.tiers li { display:grid; grid-template-columns:150px 520px 1fr; gap:32px; align-items:center; height:150px; border-top:1px solid var(--line); opacity:0; transform:translateY(18px); transition:opacity .45s, transform .45s }
+.tiers li:last-child { border-bottom:1px solid var(--line) }
+.tiers li.on { opacity:1; transform:none }
+.tiers i { font-style:normal; font-size:40px; font-weight:700; color:var(--ok) }
+.tiers b { font-size:80px; line-height:1; letter-spacing:-.04em; white-space:nowrap }
+.tiers span { font-size:28px; line-height:1.35 }
+.tiers small { display:block; font-size:22px; color:var(--soft) }
+.partners { position:absolute; left:72px; right:72px; top:170px; display:grid; grid-template-columns:1fr 1fr; gap:28px }
+.partners li { background:var(--mint); padding:34px 38px; min-height:205px; opacity:0; transform:translateY(18px); transition:opacity .45s, transform .45s }
+.partners li.on { opacity:1; transform:none }
+.partners h3 { font-size:34px; margin-bottom:12px }
+.partners p { font-size:25px; color:var(--soft) }
+/* backup: how each AI works */
+.pipe { position:absolute; left:72px; right:72px; top:160px; display:grid; grid-template-columns:repeat(6,1fr); gap:34px }
+.pipe li { position:relative; display:flex; flex-direction:column; gap:8px; min-height:330px; padding:22px 20px; background:var(--mint); opacity:0; transform:translateY(18px); transition:opacity .45s, transform .45s }
+.pipe li.on { opacity:1; transform:none }
+.pipe li + li::before { content:"→"; position:absolute; left:-29px; top:50%; transform:translateY(-50%); font-size:26px; color:var(--soft) }
+.pipe h3 { font-size:25px; line-height:1.15 }
+.pipe .m { font-size:19px; font-weight:700; line-height:1.3; color:var(--ok) }
+.pipe p { font-size:19px; line-height:1.35; color:var(--soft) }
+.pipe .by { margin-top:auto; align-self:flex-start; padding:4px 12px; border:1px solid var(--green); border-radius:14px; font-size:16px }
+.pipe .ours { background:var(--green); color:#fff }
+.pipe .rule { border-color:#b9ccc4; color:var(--soft) }
+.keyfigs { position:absolute; left:72px; right:72px; top:520px; display:grid; grid-template-columns:repeat(3,1fr); gap:56px }
+.keyfigs li { border-top:3px solid var(--green); padding-top:16px; font-size:22px; color:var(--soft) }
+.keyfigs b { display:block; font-size:56px; line-height:1.05; letter-spacing:-.03em; color:var(--ink) }
+/* thank you */
+.thanks { position:absolute; inset:0; display:grid; place-content:center; text-align:center }
+.thanks h2 { font-size:150px; letter-spacing:-.04em }
+.thanks p { margin-top:26px; font-size:34px; color:#b7d0c8 }
+/* close */
+.cols { position:absolute; left:72px; right:72px; top:176px; display:grid; grid-template-columns:1fr 1fr; gap:88px }
+.cols h3 { font-size:34px; margin-bottom:14px }
+.cols li { padding:19px 0; border-top:1px solid #2c6a60; font-size:25px; line-height:1.35 }
+@media (prefers-reduced-motion:reduce) { .walk *, .wash *, .run *, .rfid *, .ecg { animation:none !important } .who, .leaf, .wire { transition:none !important } }
+.pitch .kick { font-size:18px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ok) }
+.pitch.dark .kick { color:#8be0bb }
+.pitch h1 { font-size:84px; line-height:1.02; letter-spacing:-.02em }
+.pitch h2 { font-size:46px; font-weight:650; line-height:1.1; letter-spacing:-.015em }
+.pitch h3 { font-size:26px; font-weight:700 }
+.pitch .lead { font-size:30px; max-width:1300px }
+.pitch .small { font-size:18px; color:var(--soft) }
+.pitch.dark .small { color:#b7d0c8 }
+.pitch .pfoot { margin-top:auto; padding-bottom:18px; font-size:16px; color:var(--soft) }
+.pitch.dark .pfoot { color:#b7d0c8 }
+.pitch .num { font-variant-numeric:tabular-nums }
+.pitch .row { display:flex; gap:28px }
+.pitch .row > * { flex:1 }
+.pitch .card { background:var(--mint); border-radius:14px; padding:26px 28px }
+.pitch .card p { font-size:21px; color:var(--soft); margin-top:8px }
+.pitch.dark .card { background:rgba(255,255,255,.08) }
+.pitch.dark .card p { color:#cfe3dc }
+.pitch .pbig, .pitch .card .pbig { font-size:64px; font-weight:750; color:var(--green); line-height:1 }
+.pitch.dark .pbig { color:#fff }
+.pitch ul.dots li { padding-left:30px; position:relative; margin:10px 0; font-size:23px }
+.pitch ul.dots li::before { content:""; position:absolute; left:6px; top:13px; width:10px; height:10px; border-radius:50%; background:var(--ok) }
+.pitch.dark ul.dots li::before { background:#8be0bb }
+.pitch .ph { background:#fff7df; border:2px dashed var(--due); border-radius:6px; padding:0 8px; color:#7a5300 }
+.pitch.dark .ph { background:rgba(255,255,255,.1); color:#ffe08a }
+.pitch .ptag { display:inline-block; font-size:15px; font-weight:700; padding:3px 10px; border-radius:20px; background:var(--mint); color:var(--green) }
+.pitch .ptag.bad { background:#fbe3e1; color:var(--miss) }
+.pitch .ptag.amber { background:#fff1cc; color:#7a5300 }
+.pitch table { border-collapse:collapse; width:100% }
+.pitch th, .pitch td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); font-size:20px; vertical-align:top }
+.pitch th { font-size:16px; text-transform:uppercase; letter-spacing:.06em; color:var(--soft) }
+.pitch td.r, .pitch th.r { text-align:right; white-space:nowrap }
+.pitch tr.cat td { background:var(--mint); font-weight:700; border-bottom:0 }
+.pitch tr.sum td { font-weight:800; border-top:2px solid var(--green); font-size:22px }
+/* video */
+/* pipeline */
+.pitch .ppipe { display:flex; gap:12px }
+.pitch .ppipe li { flex:1; background:var(--mint); border-radius:12px; padding:16px; font-size:18px; position:relative }
+.pitch .ppipe li b { display:block; font-size:19px; margin-bottom:4px }
+.pitch .ppipe li i { display:block; font-style:normal; color:var(--soft); font-size:16px; margin-top:6px }
+.pitch .ppipe li.ours { background:#d4ecdf; outline:2px solid var(--ok) }
+/* bars */
+.pitch .stack { display:flex; height:70px; border-radius:10px; overflow:hidden }
+.pitch .stack span { display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:18px; white-space:nowrap; overflow:hidden }
+.pitch .legend li { display:flex; align-items:center; gap:14px; padding:10px 0; border-bottom:1px solid var(--line); font-size:22px }
+.pitch .legend i { width:22px; height:22px; border-radius:5px; flex:none }
+.pitch .legend span.num { margin-left:auto; font-weight:700 }
+.pitch .legend small { color:var(--soft); font-size:17px; width:70px; text-align:right }
+/* tranches */
+.pitch .tr { display:flex; gap:20px }
+.pitch .tr > div { flex:1; border-top:8px solid var(--ok); background:var(--mint); border-radius:0 0 14px 14px; padding:22px 24px }
+.pitch .tr h3 { font-size:22px; color:var(--soft) }
+.pitch .tr .pbig { font-size:48px; margin:6px 0 12px }
+.pitch .tr li { font-size:19px; margin:6px 0 }
+/* journey */
+.pitch .lane { display:flex; gap:18px; align-items:stretch }
+.pitch .phase { width:150px; flex:none; background:var(--green); color:#fff; border-radius:12px; padding:14px; font-size:21px }
+.pitch .phase small { display:block; font-weight:400; font-size:16px; color:#b7d0c8; margin-top:4px }
+.pitch .flow { display:flex; gap:34px; flex:1 }
+.pitch .flow li { flex:1; background:var(--mint); border-radius:12px; padding:12px 14px; font-size:16px; line-height:1.3; color:var(--soft); position:relative }
+.pitch .flow li b { display:block; font-size:20px; color:var(--ink); margin-bottom:4px }
+.pitch .flow li.ours { background:#d4ecdf; outline:2px solid var(--ok) }
+.pitch .flow li + li::before { content:"→"; position:absolute; left:-29px; top:50%; transform:translateY(-50%); font-size:26px; font-weight:700; color:var(--ok) }
+.pitch .loop { border:2px dashed var(--ok); border-radius:12px; padding:10px 16px; font-size:19px; color:var(--green) }
+.pitch table.tight td, .pitch table.tight th { padding:4px 10px; font-size:16px }
+.pitch table.comp td, .pitch table.comp th { font-size:17px; padding:7px 10px }
+.pitch table.comp td.no { color:var(--miss) }
+.pitch table.comp td.yes { color:var(--ok); font-weight:700 }
+.pitch table.comp tr.us td { background:#d4ecdf; border-bottom:0 }
+.pitch .edge { background:var(--green); color:#fff; border-radius:12px; padding:10px 20px; font-size:19px }
+/* fill the stage: content rows grow into free space, text sized for a projector */
+.pitch > .row, .pitch > .tr, .pitch > .lane { flex:1 1 auto; max-height:620px }
+.pitch .card { display:flex; flex-direction:column; justify-content:center }
+.pitch .card p { font-size:23px }
+.pitch .card h3 { font-size:28px }
+.pitch ul.dots li { font-size:24px }
+.pitch > table:not(.tight):not(.comp) td { font-size:22px; padding:14px 12px }
+.pitch table.comp td, .pitch table.comp th { font-size:18px; padding:9px 10px }
+.pitch table.tight td { font-size:17px; padding:6px 10px }
+.pitch .ppipe li { font-size:21px; padding:20px 18px; min-height:190px }
+.pitch .ppipe li b { font-size:23px }
+.pitch .ppipe li i { font-size:18px }
+.pitch .tr li { font-size:23px }
+.pitch .tr .pbig { font-size:60px }
+.pitch .flow li { font-size:19px }
+.pitch .flow li b { font-size:23px }
+.pitch .legend li { font-size:25px; padding:14px 0 }
+.pitch .stack { height:90px }
+.pitch table.c2 td, .pitch table.c2 th { font-size:16px; padding:6px 9px }
+.pitch .dense ul.dots li { font-size:20px; margin:6px 0 }
+.pitch .dense .card { padding:18px 26px }
+/* pitch scenes in the story engine */
+.scene.pitch { display:flex; flex-direction:column; padding:56px 72px 0; gap:26px }
+.pitch h1 { font-size:84px; line-height:1.02; letter-spacing:-.02em }
+.pitch .ptag { align-self:flex-start }
+nav ol { gap:22px }
+.pitch table.c2 td { padding:5px 9px }
+#s-title p.team { position:absolute; left:72px; right:40px; bottom:48px; margin:0; font-size:20px; line-height:1.5; color:#b7d0c8 }
+#s-title p.team b { color:#fff }
+/* roadmap timeline */
+.pitch .tl { flex:1; max-height:640px; display:grid; grid-template-columns:repeat(4,1fr); gap:24px; position:relative; padding-top:36px }
+.pitch .tl::before { content:""; position:absolute; left:0; right:0; top:14px; height:4px; background:var(--line) }
+.pitch .tl::after { content:""; position:absolute; left:0; top:14px; height:4px; width:0; background:var(--ok); transition:width 1.2s .4s ease-out }
+.pitch.on .tl::after { width:calc(25% - 18px) }
+.pitch .tl-col { position:relative; display:flex; flex-direction:column; background:var(--mint); border-radius:14px; padding:22px 24px }
+.pitch .tl-col.done { background:#d4ecdf; outline:2px solid var(--ok) }
+.pitch .tl-col > i { position:absolute; top:-31px; left:24px; width:22px; height:22px; border-radius:50%; background:#fff; border:4px solid var(--ok) }
+.pitch .tl-col.done > i { background:var(--ok) }
+.pitch .when { font-size:16px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ok) }
+.pitch .tl-col h3 { font-size:28px; margin:6px 0 6px }
+.pitch .tl-col ul.dots li { font-size:23px; margin:14px 0 }
+.pitch .res { margin-top:auto; padding-top:14px; border-top:1px solid var(--line); font-size:20px; font-weight:700; color:var(--green) }
+/* entrance: blocks rise in one after another, like the story's scenes */
+@keyframes rise { from { opacity:0; transform:translateY(18px) } to { opacity:1; transform:none } }
+.pitch.on > *, .pitch.on .row > *, .pitch.on .tr > *, .pitch.on .flow > li, .pitch.on .ppipe > li, .pitch.on .tl-col, .pitch.on .legend li { animation:rise .55s ease-out both }
+.pitch.on > :nth-child(2) { animation-delay:.08s } .pitch.on > :nth-child(3) { animation-delay:.2s } .pitch.on > :nth-child(4) { animation-delay:.45s }
+.pitch.on > :nth-child(5) { animation-delay:.7s } .pitch.on > :nth-child(6) { animation-delay:.9s } .pitch.on > :nth-child(7) { animation-delay:1.05s }
+.pitch.on .row > :nth-child(2), .pitch.on .tr > :nth-child(2), .pitch.on .flow > li:nth-child(2), .pitch.on .ppipe > li:nth-child(2), .pitch.on .tl-col:nth-child(2), .pitch.on .legend li:nth-child(2) { animation-delay:.45s }
+.pitch.on .row > :nth-child(3), .pitch.on .tr > :nth-child(3), .pitch.on .flow > li:nth-child(3), .pitch.on .ppipe > li:nth-child(3), .pitch.on .tl-col:nth-child(3), .pitch.on .legend li:nth-child(3) { animation-delay:.65s }
+.pitch.on .flow > li:nth-child(4), .pitch.on .ppipe > li:nth-child(4), .pitch.on .tl-col:nth-child(4), .pitch.on .legend li:nth-child(4) { animation-delay:.85s }
+.pitch.on .ppipe > li:nth-child(5), .pitch.on .legend li:nth-child(5) { animation-delay:1.05s }
+.pitch.on .ppipe > li:nth-child(6), .pitch.on .legend li:nth-child(6) { animation-delay:1.25s }
+.pitch.on .legend li:nth-child(7) { animation-delay:1.45s } .pitch.on .legend li:nth-child(8) { animation-delay:1.65s }
+@media (prefers-reduced-motion:reduce) { .pitch.on *, .pitch.on > * { animation:none !important } .pitch .tl::after { transition:none } }
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="scene" id="s-title" data-chapter="">
+  <svg class="room" id="r-title" viewBox="300 -90 800 686" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="words"><h1>Hand Hygiene Monitor</h1><p>It knows who cleaned their hands, whether every step was done, and when it was missed.</p><p class="team">Seed funding request<br>Symbiosis International (Deemed University)<br><b>Team 16</b> · Parth Choudhari · Sumukh Chourasia<br>Heli Gandhi · Soumya Mehar · 14 December 2026</p></div>
+</section>
+
+<section class="scene" id="s-intro" data-chapter="Introduction" data-hold="11">
+  <div class="head"><h2>Introduction</h2></div>
+  <p class="hai">Hospital Acquired Infections (HAIs)</p>
+  <ul class="counts"><li><b>42.7 million</b>per year involved</li><li><b>~2 million</b>per year in India</li><li><b>~80,000</b>associated deaths</li></ul>
+  <p class="small source">Sources: 42.7 million, Jha et al., BMJ Quality &amp; Safety, 2013 (all harm to hospital patients, not only infections).<br>India figures: widely quoted estimate (BD India, DailyRounds); we found no primary study.</p>
+</section>
+
+<section class="scene" id="s-question" data-chapter="Introduction" data-hold="5"><h2>Primary prevention method of HAIs?</h2></section>
+
+<section class="scene" id="s-photos" data-chapter="Introduction" data-hold="7">
+  <div class="photos"><img src="images/wash1.jpg" alt="Soapy hands under a tap" style="object-position:32% 50%"><img src="images/wash2.jpg" alt="Hands rinsed over a basin" style="object-position:50% 50%"><img src="images/wash3.jpg" alt="Hands rubbed together at a basin" style="object-position:46% 50%"></div>
+</section>
+
+<section class="scene dark" id="s-statement" data-chapter="Problem statement" data-hold="13">
+  <div class="head"><h2>Problem statement</h2></div>
+  <p>How can we ensure that healthcare workers follow proper hand hygiene practices at the right time, especially during patient interactions, without compromising patient privacy?</p>
+</section>
+
+<section class="scene" id="s-solution" data-chapter="Solution" data-hold="14">
+  <svg class="room" id="r-solution" viewBox="-100 -230 1500 788" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A hospital in cross-section: wash station on the left, patient bed on the right, a doctor between them"></svg>
+  <div class="head"><h2>One system, two modules</h2></div>
+  <div class="mod part" data-s="2" style="left:72px"><span>Module 1</span><h3>Wash station</h3><p>Who is washing, and is every step done?</p></div>
+  <div class="mod part" data-s="4" style="left:1096px"><span>Module 2</span><h3>Patient bed</h3><p>Who is at the bed, and were their hands clean at the right moment?</p></div>
+  <div class="then part" data-s="5">Something missed? An alert at the nurse station and an entry on the dashboard.</div>
+</section>
+
+<section class="scene" id="s-station" data-chapter="Wash station" data-hold="18">
+  <svg class="room" id="r-station" viewBox="0 -90 1300 686" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A doctor, then a nurse, come in and wash their hands. An RFID reader recognises each of them."></svg>
+  <div class="head"><h2>The badge says who is at the basin</h2></div>
+  <div class="side"><div class="id" id="id1"><div class="top"></div><div class="pic"></div><div class="txt"><b></b><span></span></div></div><div class="state" id="st1"></div></div>
+</section>
+
+<section class="scene" id="s-good" data-chapter="Wash station" data-rub="best_wash">
+  <div class="head"><h2>The camera checks every step</h2></div>
+  <div class="film" style="width:840px;height:630px"><video playsinline muted preload="auto"></video><div class="none">videos/best_wash.mp4 is missing</div></div>
+  <p class="under small" style="top:788px">Recorded hand wash with the system's own result, shown at three times the speed</p>
+  <div class="beside" style="width:568px"><h3></h3><ol class="steps"></ol><div class="verdict"><b></b><span></span></div></div>
+</section>
+
+<section class="scene" id="s-bad" data-chapter="Wash station" data-rub="not_done_properly">
+  <div class="head"><h2>Missed steps are named</h2></div>
+  <div class="film" style="width:840px;height:630px"><video playsinline muted preload="auto"></video><div class="none">videos/not_done_properly.mp4 is missing</div></div>
+  <p class="under small" style="top:788px">Recorded hand wash with the system's own result, shown at three times the speed</p>
+  <div class="beside" style="width:568px"><h3></h3><ol class="steps"></ol><div class="verdict bad"><b></b><span></span></div></div>
+</section>
+
+<section class="scene dark" id="s-live" data-chapter="Wash station">
+  <div class="head"><h2>Live test on a phone</h2></div>
+  <div class="pair"><video playsinline muted preload="auto" src="videos/test1.mp4"></video><video playsinline muted preload="auto" src="videos/test2.mp4" data-stop="41"></video></div>
+</section>
+
+<section class="scene" id="s-accuracy" data-chapter="Wash station" data-hold="15">
+  <div class="head"><h2>Tested on 42 hand washes by people it had never seen</h2></div>
+  <div class="big"><b>96%</b><p>of the steps that people did were recognised</p><div class="two"><b>86%</b><p>same pass or fail as the human experts, in 36 of 42 washes</p></div></div>
+  <div class="bars"><h3>Recognition score for each step, out of 100 (F1)</h3><ol id="scores"></ol></div>
+  <p class="foot">What we are improving: skipped steps. In this test the system caught 27% of them.</p>
+</section>
+
+<section class="scene" id="s-ward" data-chapter="Patient bed" data-hold="18">
+  <svg class="room" id="r-ward" viewBox="0 -90 1300 686" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The doctor visits bed 1, rubs hands after leaving it, and goes to bed 2. Each bed has an RFID reader."></svg>
+  <div class="head"><h2>Every bed knows who is beside it</h2></div>
+  <div class="side"><div class="id" id="id2"><div class="top"></div><div class="pic"></div><div class="txt"><b></b><span></span></div></div><div class="state" id="st2"></div></div>
+</section>
+
+<section class="scene" id="s-moments" data-chapter="Patient bed">
+  <div class="head"><h2>The ward camera follows the 5 moments</h2></div>
+  <div class="film" style="width:1004px;height:565px"><video playsinline muted preload="auto"></video><div class="none">The clip is missing in videos/</div></div>
+  <p class="under small" style="top:724px">Recorded ward scenes with the system's own tracking and results. Faces are blurred.</p>
+  <ol class="list beside" id="moments" style="width:412px;top:126px"></ol>
+</section>
+
+<section class="scene" id="s-missed" data-chapter="Patient bed">
+  <div class="head"><h2>A missed hand rub is noticed</h2></div>
+  <div class="film" style="width:1004px;height:565px"><video playsinline muted preload="auto"></video><div class="none">videos/clean_missed.mp4 is missing</div></div>
+  <p class="under small" style="top:724px">Recorded ward scene with the system's own tracking and result. Faces are blurred.</p>
+  <div class="beside" style="width:412px;top:128px"><ol class="chain" id="chain"><li><b>Puts the chart back at Bed 2</b>Touched the patient's surroundings</li><li><b>Walks away</b>A hand rub is due</li><li><b>Takes the chart at Bed 1</b>No hand rub in between</li></ol><div class="found" id="found"><b>Hand rub missed</b><span></span></div><button class="again" id="again">Play again</button></div>
+</section>
+
+<section class="scene" id="s-alert" data-chapter="Alert" data-hold="15">
+  <svg class="room" id="r-alert" viewBox="0 -90 1300 686" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The nurse station screen shows an alert, and the doctor goes back to rub hands"></svg>
+  <div class="head"><h2>Nurse station alerts</h2></div>
+</section>
+
+<section class="scene" id="s-board" data-chapter="Dashboard" data-hold="18">
+  <div class="head"><h2>Reports for every ward, team and person</h2></div>
+  <span class="tag">Example data</span>
+  <div class="dash">
+    <div><h3>Wards, last 7 days</h3><ul id="dw"></ul></div>
+    <div><h3 id="dwh"></h3><ul id="ds"></ul></div>
+    <div class="report" id="dr" aria-live="polite"></div>
+  </div>
+  <p class="small source">Example data, fictional names. Today the dashboard reports by ward; team and personal reports need the badge readers, our next step.</p>
+</section>
+
+<section class="scene pitch" data-chapter="Technology" data-hold="16" aria-label="How it works">
+  <p class="kick">Technology</p>
+  <h2>How it works</h2>
+  <h3>Wash station</h3>
+  <ol class="ppipe"><li><b>Camera</b>10 pictures a second</li><li><b>Find hands</b>MediaPipe<i>Ready-made</i></li><li><b>Describe</b>DINOv2 ViT-S/14<i>Ready-made</i></li><li><b>Movement</b>Optical flow<i>Ready-made</i></li><li class="ours"><b>Name the step</b>StepNet, 2.8 M parameters<i>Trained by us</i></li><li><b>Judge</b>Seconds per step: pass or steps missed<i>Rules</i></li></ol>
+  <h3>Patient bed</h3>
+  <ol class="ppipe"><li><b>Fixed camera</b>Video stays on the laptop</li><li><b>People</b>YOLO11s-pose + ByteTrack, 17 body points<i>Ready-made</i></li><li><b>3D bed geometry</b>Bed corners and height fix the camera; wrist placed in 3D<i>Our code</i></li><li class="ours"><b>Touch model</b>Gradient-boosted trees: patient, surroundings or neither<i>Trained by us</i></li><li class="ours"><b>Rub model</b>Temporal network on skeleton movement<i>Trained by us</i></li><li><b>WHO 5 moments</b>Done, missed or could not judge<i>Rules</i></li></ol>
+  <p class="pfoot">The full ward chain runs on one laptop with an RTX 3050 (4 GB): about 7 to 9 pictures a second, 3.1 GB of GPU memory, 1.5 s behind the camera. An optional second opinion on hand rubs comes from Qwen3-VL 2B.</p>
+</section>
+
+<section class="scene pitch" data-chapter="Technology" data-hold="18" aria-label="Evidence">
+  <p class="kick">What we have measured, honestly</p>
+  <h2>The parts are trained and tested; a real ward is next</h2>
+  <table>
+    <tr><th>Test</th><th>Result</th></tr>
+    <tr><td>Wash steps: 42 washes by people it had never seen</td><td><b>96%</b> of steps done were recognised · same pass/fail as the experts in <b>36 of 42</b> · weak spot: caught 27% of skipped steps</td></tr>
+    <tr><td>Touch on the patient: unseen operations, 4,120 person-seconds (4D-OR)</td><td>Trained model <b>61%</b> of calls right (old hand-written rule 43%) · 67% of contacts found</td></tr>
+    <tr><td>Hand rubs: 12 practice films, each left out in turn</td><td><b>20 of 25</b> found from the skeleton alone (rule: 10 of 25) · with the second opinion 25 of 25, but 8 false alarms</td></tr>
+    <tr><td>Synthetic ward scenes, moments 1, 4 and 5</td><td>80% of moments found, 81% of reports right · optimistic, same room as training</td></tr>
+    <tr><td>All 5 moments on 8 locked training films (they cut between cameras)</td><td><b>7 of 19</b> moments found · strongest moment 4, moment 3 (body fluid) not working yet</td></tr>
+  </table>
+  <p class="pfoot">Accuracy in a real ward has <b>not</b> been measured yet: none of the data above comes from a fixed ward camera. That measurement is exactly what this funding buys first.</p>
+</section>
+
+<section class="scene pitch" data-chapter="Market" data-hold="16" aria-label="Market analysis">
+  <p class="kick">Market analysis</p>
+  <h2>A large market that still checks hand hygiene on paper</h2>
+  <div class="row" style="flex:none">
+    <div class="card"><span class="ptag">TAM · all hospital beds in India</span><p class="pbig num" style="margin-top:10px">₹2,278 Cr</p><p>about 19 lakh beds × ₹999 × 12 months</p></div>
+    <div class="card"><span class="ptag">SAM · private ICU beds</span><p class="pbig num" style="margin-top:10px">₹71 Cr</p><p>about 59,300 beds: highest infection risk, and they already pay for accreditation</p></div>
+    <div class="card"><span class="ptag">SOM · our 3-year target</span><p class="pbig num" style="margin-top:10px">₹48 L</p><p>20 hospitals × 20 ICU beds, starting at SUHRC</p></div>
+  </div>
+  <div class="row dense" style="flex:1">
+    <div class="card"><h3>Why now</h3><ul class="dots"><li><b>Most hospitals still audit on paper.</b> In a US trade survey, about 90% measured hand hygiene with pen and paper and about 4% used electronic monitoring.</li><li><b>Accreditation needs the evidence.</b> NABH and CAHO audits include hand hygiene, and today that evidence comes from a nurse watching.</li><li><b>The cameras are already there.</b> We run on the ward's existing CCTV and one laptop-class GPU, so there are no dispensers to replace and no badges to issue.</li></ul></div>
+    <div class="card"><h3>Who buys, in order</h3><ul class="dots"><li><b>Private ICUs and NABH-accredited hospitals:</b> highest risk and an audit budget. This is our SAM.</li><li><b>OT scrub areas and labour rooms:</b> the wash station alone, a quick first sale.</li><li><b>Government district hospitals</b> through health programmes. Datakalp's HAIgenie reached labour rooms this way, with Jhpiego and USAID.</li><li><b>Hospital chains:</b> one contract covers many wards.</li></ul></div>
+  </div>
+  <p class="pfoot">Per year, setup excluded, team estimates. Sources: 15th Finance Commission via CASI (2025); CDDEP (medRxiv 2020); HFM trade survey (US).</p>
+</section>
+
+<section class="scene pitch" data-chapter="Market" data-hold="20" aria-label="Competitors">
+  <p class="kick">Competitor analysis</p>
+  <h2 style="font-size:40px">Others check the wash or the dispenser, never both at the bed</h2>
+  <table class="comp c2">
+    <tr><th>Who</th><th>How it works</th><th>Checks wash technique</th><th>Knows the bedside moment</th><th>What the hospital must add</th><th>In India</th></tr>
+    <tr><td><b>Manual WHO audit</b> (today)</td><td>An infection-control nurse watches and fills a form</td><td>Partly</td><td>Yes, but only for the few moments watched</td><td>Nurse hours every month</td><td>Standard practice</td></tr>
+    <tr><td><b>Ecolab</b> Hand Hygiene Compliance Monitoring</td><td>Records dispenser use by individual</td><td class="no">No</td><td class="no">No, counts uses</td><td>Connected dispensers and badges</td><td>Ecolab sells in India</td></tr>
+    <tr><td><b>GOJO</b> PURELL SMARTLINK</td><td>Connected dispensers, plus an app for direct observation</td><td class="no">No</td><td>Only through the human observer</td><td>Their dispensers</td><td>Not found</td></tr>
+    <tr><td><b>DebMed</b> (SC Johnson Professional)</td><td>Counts soap and sanitiser uses, all day</td><td class="no">No</td><td class="no">No, group compliance rate</td><td>Their dispensers</td><td>Not found</td></tr>
+    <tr><td><b>BioVigil</b></td><td>A badge that senses alcohol on the hands, at room entry and exit</td><td class="no">No</td><td>Room level only</td><td>A badge for every staff member</td><td>Not found</td></tr>
+    <tr><td><b>SureWash</b> (Glanta, Ireland)</td><td>Camera training unit that coaches the WHO hand poses</td><td class="yes">Yes, during training</td><td class="no">No</td><td>A training cart or kiosk</td><td>Not found</td></tr>
+    <tr><td><b>Datakalp HAIgenie</b> (India)</td><td>AI camera above the sink; a bedside device for hand rubs</td><td class="yes">Yes</td><td>Hand rubs only, not the 5 moments</td><td>Their camera units</td><td>Pilots in labour rooms; no recent news</td></tr>
+    <tr class="us"><td><b>Hand Hygiene Monitor</b> (us)</td><td>Basin camera, plus the ward's own CCTV at the bed</td><td class="yes">Yes, 96% of steps recognised</td><td class="yes">All 5 moments (moment 3 weak; ward accuracy not yet measured)</td><td>A basin camera and one ward computer</td><td>Built here; SUHRC pilot</td></tr>
+  </table>
+  <div class="edge"><b>Our edge:</b> of the products we found, none checks both the wash technique and the 5 moments at the bed using cameras the ward already has. And we store no video. <b>Closest rival:</b> Datakalp, so we plan to win on the bedside moments and on using existing CCTV.</div>
+  <p class="pfoot">From public product pages, trade press and studies; not tested by us. "Not found": no Indian presence in public sources.</p>
+</section>
+
+<section class="scene pitch" data-chapter="Business" data-hold="16" aria-label="Revenue model">
+  <p class="kick">Revenue model · three ways to buy</p>
+  <h2>A monthly subscription, and setup paid by the hospital</h2>
+  <div class="row" style="align-items:stretch">
+    <div class="card"><span class="ptag">Wash station</span><p class="pbig num" style="margin-top:12px">₹1,499</p><p>per station per month (about ₹50 a day). Checks the 6 steps and their timing, gives per-shift compliance reports for NABH audits, and has a training mode for new staff.</p><p><b>Setup:</b> ₹6,000 a station, plus one ₹60,000 edge computer per site (serves up to 6 stations). This is the entry product: an OT scrub area or ICU basin, no ward cameras needed.</p></div>
+    <div class="card"><span class="ptag">Ward module</span><p class="pbig num" style="margin-top:12px">₹999</p><p>per bed per month (about ₹33 a day). Checks the WHO 5 moments at the bed, sends nurse-station alerts, and gives a dashboard with flag review.</p><p><b>Setup:</b> ₹2,38,080 for a 20-bed ward on its existing CCTV (ward AI computer, spare cameras, bed kits, cabling).</p></div>
+    <div class="card" style="outline:3px solid var(--ok)"><span class="ptag">Complete bundle · best value</span><p class="pbig num" style="margin-top:12px">₹1,099</p><p>per bed per month, including <b>1 wash station per 10 beds</b>. It links each person's wash to their next patient contact, which neither module can do alone. Inside the bundle a wash station works out to ₹1,000 a month instead of ₹1,499, so the bundle costs about 4% less overall.</p><p><b>Setup:</b> ₹2,50,080 for a 20-bed ward, wash stations included.</p></div>
+  </div>
+  <p class="pfoot">Every plan includes software updates, model retraining, support and spares. Pay a year in advance and get 2 months free. Setup hardware is billed at cost plus installation, so the hospital owns it. Team estimates, before GST.</p>
+</section>
+
+<section class="scene pitch" data-chapter="Business" data-hold="14" aria-label="Wash station price">
+  <p class="kick">Why ₹1,499 a station is fair</p>
+  <h2>Less than the manual audit it replaces, and it watches every wash</h2>
+  <div class="row" style="align-items:stretch">
+    <div class="card"><span class="ptag">Against today's audit</span><p class="pbig num" style="margin-top:12px">₹1,600+</p><p>is what a manual audit of one area costs each month: about 8 hours of an infection-control nurse's time at about ₹200 an hour. That buys a sample of a few dozen washes. The station checks <b>every</b> wash on every shift, including nights.</p></div>
+    <div class="card"><span class="ptag">Per wash</span><p class="pbig num" style="margin-top:12px">~50 paise</p><p>a station used about 100 times a day costs ₹50 a day, so about 50 paise a wash. That is less than the sanitiser used in each rub.</p></div>
+    <div class="card"><span class="ptag">Our cost</span><p class="pbig num" style="margin-top:12px">₹400</p><p>a month to serve each station (support, spares, hosting and model updates), so the margin is 73%. The hospital owns the ₹6,000 of hardware, so we carry no hardware risk.</p></div>
+  </div>
+  <ul class="dots"><li><b>NABH accreditation requires hand hygiene audits.</b> The station's monthly compliance report gives the audit evidence the hospital needs anyway.</li><li><b>One infection prevented</b> (extra ICU days and antibiotics) costs the hospital far more than a year of a station.</li></ul>
+  <p class="pfoot">Nurse hours, nurse cost and the number of washes a day are team estimates, to be measured in the SUHRC pilot.</p>
+</section>
+
+<section class="scene pitch" data-chapter="Business" data-hold="14" aria-label="Unit economics">
+  <p class="kick">Unit economics</p>
+  <h2>What one 20-bed ward earns us</h2>
+  <div class="row" style="align-items:flex-start">
+    <table id="econ" style="flex:1.3"></table>
+    <div class="card"><h3>Where our money comes from</h3><ul class="dots" style="margin-top:8px"><li><b>Subscriptions:</b> most of our revenue, recurring every month</li><li><b>Installation:</b> charged once per site</li><li><b>Add-ons later:</b> RFID badges and per-person scorecards; role analytics</li></ul><p style="margin-top:14px"><b>Cost to serve</b> is ₹250 per bed for support and spares, plus ₹500 per ward for hosting, alerts and updates. Wash-only sites cost ₹400 per station.</p></div>
+  </div>
+  <p class="pfoot">Wash-only example: 4 stations, ₹5,996 a month, about 73% margin. Team estimates, before GST.</p>
+</section>
+
+<section class="scene pitch" data-chapter="Business" data-hold="16" aria-label="Break-even">
+  <p class="kick">Path to break-even</p>
+  <h2 id="be-h"></h2>
+  <div class="row dense" style="align-items:flex-start">
+    <div style="flex:2"><svg id="be" viewBox="0 0 1000 470" role="img" aria-label="Monthly contribution from bundled wards rising past fixed monthly costs" style="width:100%"></svg></div>
+    <div class="card" style="font-size:19px"><h3>Assumptions</h3><ul class="dots" style="margin-top:6px"><li>Lean team after the grant: fixed costs ₹1.5 L a month (4 people at ₹25,000 each, cloud, sales, office at SCEI)</li><li>Month 13: SUHRC's pilot ward pays. Then a new ward every 2 months in year 2, and 3 a quarter in year 3</li><li>Wash-only sites sell faster (no ward cameras): one 4-station site a month</li><li>15% installation margin on each new ward</li></ul><p id="be-gap" style="margin-top:10px"></p></div>
+  </div>
+  <p class="pfoot">Month 1 is the start of the grant. Annual prepayment is not counted; it improves cash flow, not profit. Team estimates.</p>
+</section>
+
+<section class="scene pitch" data-chapter="Plan" data-hold="18" aria-label="Go-to-market">
+  <p class="kick">Go-to-market and channel partners</p>
+  <h2 style="font-size:40px">Prove it at SUHRC, then sell through those who already reach infection-control teams</h2>
+  <ol class="flow" style="flex:none">
+    <li class="ours"><b>1 · Pilot at home (year 1)</b>One SUHRC ward, with WHO observation alongside. The results become our evidence.</li>
+    <li><b>2 · Early customers (year 2)</b>Pune private hospitals and SUHRC's other wards; wash-only sites for OT scrub areas</li>
+    <li><b>3 · Scale through partners (year 3)</b>Networks, suppliers and software partners sell for a referral share</li>
+  </ol>
+  <table class="comp c2">
+    <tr><th>Partner type</th><th>Who, by name</th><th>What they bring us</th><th>Why they would partner</th></tr>
+    <tr><td><b>Accreditation networks</b></td><td>CAHO (runs iCOMPLY infection-control audits); AHPI (private hospitals, 22 state chapters, reports 10,000+ members)</td><td>Introductions to quality and infection-control heads in member hospitals</td><td>Objective audit evidence for their members</td></tr>
+    <tr><td><b>Government quality programmes</b></td><td>NHM Kayakalp, assessed by NHSRC (infection control includes hand hygiene and the 6 steps); Jhpiego</td><td>Route to district hospitals through state health missions</td><td>Kayakalp scores facilities on hand hygiene; we measure it every day</td></tr>
+    <tr><td><b>Sanitiser and infection-prevention suppliers</b></td><td>Raman &amp; Weil (brought Sterillium to India in 1989); Ecolab India</td><td>A sales force already inside every infection-control team</td><td>Proof that their product is used correctly, and more of it sold</td></tr>
+    <tr><td><b>Hospital software (HIS)</b></td><td>KareXpert (vendor says 200+ hospitals); Napier Healthcare</td><td>Our events inside the hospital's own system</td><td>A quality module their customers ask for</td></tr>
+    <tr><td><b>NABH consultants</b></td><td>Punyam, Medicuality, ICCS</td><td>Hospitals preparing for accreditation</td><td>Replaces hours of manual hand hygiene audit</td></tr>
+    <tr><td><b>CCTV installers</b></td><td>Local dealers for the hospital's CCTV brand (for example CP Plus or Hikvision)</td><td>Installation on cameras they already maintain</td><td>Paid installation and service work</td></tr>
+  </table>
+  <p class="pfoot">Our proposal: partners earn 15–20% of the first-year subscription for each sale they close. No partner has been contacted yet. Sources: caho.in; AHPI (Medical Dialogues, World Health Expo); NHSRC Kayakalp guidelines 2024; Raman &amp; Weil (Medical Dialogues); KareXpert listing (nabh.co).</p>
+</section>
+
+<section class="scene pitch" data-chapter="Plan" data-hold="16" aria-label="Roadmap">
+  <p class="kick">Roadmap</p>
+  <h2>From a working prototype to a paying ward in 24 months</h2>
+  <div class="tl">
+    <div class="tl-col done"><i></i><span class="when">Done · today</span><h3>Working prototype</h3><ul class="dots"><li>Wash steps checked live: 96% of steps recognised</li><li>Ward chain live on one laptop, with trained touch and rub models</li><li>3D bed setup, dashboard, phone alerts</li><li>Benchmarks on locked tests</li></ul><p class="res">Ready for a real ward camera</p></div>
+    <div class="tl-col"><i></i><span class="when">Months 1–4</span><h3>Prove it in a mock ward</h3><ul class="dots"><li>Training workstation set up; big runs on SIU's DGX A100</li><li>Mock ward built and recorded (script ready)</li><li>NTU rub data; fluid-task cue for moment 3</li></ul><p class="res">First fixed-camera score for all 5 moments, which releases T2</p></div>
+    <div class="tl-col"><i></i><span class="when">Months 5–12</span><h3>Pilot at SUHRC</h3><ul class="dots"><li>Ethics approval</li><li>One ward on its existing CCTV, with WHO observation alongside</li><li>RFID badges, role recognition, patent through Patent Mitra</li></ul><p class="res">Pilot compared with WHO observation, which releases T3</p></div>
+    <div class="tl-col"><i></i><span class="when">Year 2</span><h3>First paying customers</h3><ul class="dots"><li>SUHRC's pilot ward becomes the first paying ward</li><li>Wash-only sites in OT scrub areas</li><li>Pune private hospitals, through CAHO and AHPI</li></ul><p class="res">Break-even in month 24</p></div>
+  </div>
+</section>
+
+<section class="scene pitch" data-chapter="Plan" data-hold="18" aria-label="Journey">
+  <p class="kick">How we build it · from data to the ward</p>
+  <h2>The journey, step by step</h2>
+  <div class="lane"><b class="phase">1 · Data<small>Months 1–6</small></b><ol class="flow">
+    <li><b>Collect</b>Mock ward at Lavale (script ready), wash stations, public datasets (PSKUS, METC, Kaggle, 4D-OR, NTU)</li>
+    <li><b>Protect</b>Signed consent; faces blurred; raw video stays on campus network storage; ethics committee approval</li>
+    <li class="ours"><b>Label</b>2 annotators in CVAT; an infection-control nurse checks every label: touches, rubs, wash steps, the 5 moments</li>
+    <li><b>Split</b>By person and by recording: training, validation, and a locked test set that nobody looks at until the end</li>
+  </ol></div>
+  <div class="lane"><b class="phase">2 · Models<small>Months 3–10</small></b><ol class="flow">
+    <li class="ours"><b>Train</b>10 models, ~1,100 GPU-hours (see the training plan slide)</li>
+    <li><b>Validate</b>5-fold cross-validation, ~24 settings each, then calibration</li>
+    <li><b>Test once</b>Each model scored on the locked test set; results for every moment, not one average</li>
+    <li><b>Mock-ward score</b>The whole system on all 5 moments. This result releases tranche T2.</li>
+  </ol></div>
+  <div class="lane"><b class="phase">3 · Ward<small>Months 8–12</small></b><ol class="flow">
+    <li><b>Install</b>Ward AI computer connected to SUHRC's CCTV; bed corners set once per camera</li>
+    <li class="ours"><b>Pilot</b>One SUHRC ward, with a nurse doing WHO observation alongside to compare</li>
+    <li><b>Review</b>Staff confirm or reject each flag on the dashboard</li>
+    <li><b>Improve</b>Every rejected flag becomes a new label, and the models retrain each quarter</li>
+  </ol></div>
+  <p class="loop">↺ The loop: <b>Improve</b> sends new labels back to <b>Label</b>, so the system gets better the longer it runs in a ward</p>
+</section>
+
+<section class="scene pitch dark" data-chapter="Funding" data-hold="14" aria-label="The ask">
+  <p class="kick">The ask</p>
+  <h2>Seed funding for 12 months, from today's prototype to a ward pilot</h2>
+  <div class="row" style="margin-top:10px;align-items:stretch">
+    <div class="card" style="flex:1.2"><p class="small" style="color:#b7d0c8">Cash grant</p><p class="pbig num" id="ask" style="font-size:110px;margin:10px 0"></p><p id="ask-words"></p><p style="margin-top:14px">Released in 3 tranches, each against a measured result (see the milestones slide).</p></div>
+    <div class="card"><h3>In-kind support we request</h3><ul class="dots" style="margin-top:10px"><li>SUHRC as the pilot site, with an introduction to its ethics committee and infection-control team</li><li>Time on the university's NVIDIA DGX A100 for large training runs</li><li>A lab room at Lavale for the mock ward</li><li>Mentors from SIT, SCAAI and SCMIA</li><li>Incubation at SCEI; patent filed through Patent Mitra</li></ul></div>
+  </div>
+  <p style="font-size:20px;color:#cfe3dc">Our workstation does daily training and processes raw ward video on campus. Big runs go to SIU's DGX A100. If DGX time is confirmed, we return the ₹1.74 L cloud A100 line.</p>
+</section>
+
+<section class="scene pitch" data-chapter="Funding" data-hold="14" aria-label="Built on SIU">
+  <p class="kick">Why Symbiosis is the right home</p>
+  <h2>SIU already has the hospital, the compute and the mentors</h2>
+  <div class="row">
+    <div class="card"><span class="ptag">Pilot site</span><h3 style="margin-top:10px">SUHRC, Lavale</h3><p>The university's own NABH-accredited hospital, with about 900 beds listed. The pilot ward and the WHO observation that checks our results would both be here.</p></div>
+    <div class="card"><span class="ptag">Training compute</span><h3 style="margin-top:10px">DGX A100 · SIT HPC lab</h3><p>The university's equipment list includes an NVIDIA DGX A100 and RTX A4000 workstations, and SIT runs an HPC lab with NVIDIA GPUs. Our workstation does daily training; big runs go here.</p></div>
+  </div>
+  <div class="row">
+    <div class="card"><span class="ptag">Clinical AI</span><h3 style="margin-top:10px">SCMIA</h3><p>The Symbiosis Centre for Medical Image Analysis is a joint centre of SIT and the hospital, so clinical AI collaboration already exists.</p></div>
+    <div class="card"><span class="ptag">AI mentors</span><h3 style="margin-top:10px">SCAAI</h3><p>The Symbiosis Centre for Applied Artificial Intelligence, an institute within the university dedicated to applied AI.</p></div>
+    <div class="card"><span class="ptag">Venture</span><h3 style="margin-top:10px">SCEI</h3><p>The DST-recognised incubator at Lavale, our path from a pilot to a company.</p></div>
+  </div>
+  <p class="pfoot">From public SIU pages (siu.edu.in, symbiosis.ac.in; the equipment list is from scri.siu.edu.in, February 2024). Bed and ICU counts differ between pages. Access to each resource is still to be confirmed.</p>
+</section>
+
+<section class="scene pitch" data-chapter="Funding" data-hold="14" aria-label="Use of funds">
+  <p class="kick">Use of funds</p>
+  <h2>Where every rupee goes</h2>
+  <div class="stack" id="stack"></div>
+  <ul class="legend" id="legend"></ul>
+  <p class="pfoot">12 months. Prices are team estimates for December 2026 and include GST where it applies; we will confirm them with supplier quotes before purchase. Our own workstation handles daily training and keeps raw video on campus; SIU's DGX A100 takes the big runs, and cloud A100 hours are a fallback, so training is never blocked.</p>
+</section>
+
+<section class="scene pitch" data-chapter="Funding" data-hold="14" aria-label="Cost sheet 1/2">
+  <p class="kick">Detailed cost sheet · 1 of 2</p>
+  <table id="sheet1"></table>
+</section>
+
+<section class="scene pitch" data-chapter="Funding" data-hold="14" aria-label="Cost sheet 2/2">
+  <p class="kick">Detailed cost sheet · 2 of 2</p>
+  <table id="sheet2"></table>
+</section>
+
+<section class="scene pitch" data-chapter="Funding" data-hold="16" aria-label="Training plan">
+  <p class="kick">What the compute budget buys</p>
+  <h2 style="font-size:38px">Training plan: every model, with validation and testing</h2>
+  <table class="tight">
+    <tr><th>Model</th><th>Data</th><th class="r">One run</th><th>Checked by</th><th class="r">Runs</th><th class="r">GPU-h</th></tr>
+    <tr><td><b>StepNet</b>: names the 6 wash steps</td><td>5,291 videos plus ours</td><td class="r">1.5 h</td><td>5 folds by person × 24 settings; locked test</td><td class="r">4 + 4 fine-tunes</td><td class="r">145</td></tr>
+    <tr><td><b>Skipped-step model</b> (new): catches only 27% today</td><td>PSKUS, 3,185 CCTV videos</td><td class="r">0.25 h</td><td>24 settings × 5 folds</td><td class="r">2 refreshes</td><td class="r">60</td></tr>
+    <tr><td><b>Hand finder for ceiling CCTV</b> (new): finds hands in under 6% of frames today</td><td>~10k hand boxes</td><td class="r">3 h</td><td>3 seeds; locked frames</td><td class="r">18</td><td class="r">55</td></tr>
+    <tr><td><b>Person pose</b> (YOLO11s-pose fine-tune)</td><td>~20k ward frames</td><td class="r">6 h</td><td>Every epoch; 3 seeds</td><td class="r">18</td><td class="r">110</td></tr>
+    <tr><td><b>Patient outline</b> (YOLO11s-seg fine-tune)</td><td>~5k frames</td><td class="r">3 h</td><td>Every epoch; 3 seeds</td><td class="r">18</td><td class="r">55</td></tr>
+    <tr><td><b>Touch model</b> (boosted trees)</td><td>4D-OR, mock ward, pilot</td><td class="r">min (CPU)</td><td>Folds by recording; locked test</td><td class="r">3 refreshes</td><td class="r">90</td></tr>
+    <tr><td><b>Rub model</b> (temporal network)</td><td>NTU RGB+D 120, mock ward</td><td class="r">0.5 h</td><td>24 settings × 5 folds</td><td class="r">2 refreshes</td><td class="r">155</td></tr>
+    <tr><td><b>Qwen3-VL 2B</b> second opinion (LoRA)</td><td>~10k clips</td><td class="r">10 h</td><td>Generation on validation</td><td class="r">8</td><td class="r">105</td></tr>
+    <tr><td><b>Body-fluid cue</b> (new, moment 3)</td><td>Mock-ward fluid tasks</td><td class="r">8 h</td><td>Search + 3 seeds</td><td class="r">15</td><td class="r">120</td></tr>
+    <tr><td><b>Role recognition</b> (new)</td><td>Person crops</td><td class="r">2 h</td><td>Folds by person</td><td class="r">30</td><td class="r">60</td></tr>
+    <tr><td><b>Whole-system evaluation</b></td><td>~40 h locked video</td><td class="r">10 h</td><td>All 5 moments against human labels</td><td class="r">12 releases</td><td class="r">160</td></tr>
+    <tr class="sum"><td>Total</td><td colspan="4">plus 50% for failed runs and re-runs → about 1,670 GPU-hours; plus ~60 A100 hours for a full Qwen fine-tune</td><td class="r">1,115</td></tr>
+  </table>
+  <p class="pfoot">GPU-hours on an RTX 5090-class GPU (an A100 is about the same). StepNet's run time is measured (about 4 h on a cloud L4); the times for the new models are typical for models of their size. Labelled data, not compute, is what limits how fast we can go.</p>
+</section>
+
+<section class="scene pitch" data-chapter="Funding" data-hold="14" aria-label="Milestones">
+  <p class="kick">Milestones and tranches</p>
+  <h2>Money released only against measured results</h2>
+  <div class="tr" id="tranches"></div>
+  <p class="pfoot">The university receives a short progress report and a demonstration at each tranche, the benchmark results, and acknowledgement in every publication and pitch. Targets will be confirmed with our mentors before the start.</p>
+</section>
+
+<section class="scene pitch" data-chapter="Funding" data-hold="14" aria-label="Risks">
+  <p class="kick">Risks, and how we handle them</p>
+  <h2>What could go wrong</h2>
+  <table>
+    <tr><th>Risk</th><th>What we do about it</th></tr>
+    <tr><td>Accuracy in a real ward is lower than in tests</td><td>We measure it in the mock ward before the pilot, compare with WHO observation, and release T3 only once we hit the target</td></tr>
+    <tr><td>Privacy and consent</td><td>No video is stored, only events; faces are blurred in demos; ethics committee approval; DPDP legal review is in the budget</td></tr>
+    <tr><td>Training is slow or runs out of compute</td><td>A dedicated RTX 5090 workstation that is always available; SIU's DGX A100 for big runs; cloud A100 hours as a fallback; data on campus network storage</td></tr>
+    <tr><td>Moment 3 (body fluid) is still weak</td><td>A fluid-task cue and targeted mock-ward recordings; reported separately, never hidden in an average</td></tr>
+    <tr><td>The existing CCTV cannot see a bed or the hands well</td><td>Each camera is checked at setup on the bed-corner screen; where one fails we add a camera, and 5 are budgeted</td></tr>
+    <tr><td>Data licences</td><td>The final product uses only our own mock-ward and pilot data; academic datasets are used for research only</td></tr>
+    <tr><td>Team continuity</td><td>Monthly stipends, documented code and handoff notes, and a faculty mentor</td></tr>
+  </table>
+</section>
+
+<section class="scene pitch dark" data-chapter="" aria-label="Thank you">
+  <div style="margin:auto;text-align:center"><h1>Thank you</h1><p class="lead" style="margin-top:20px">Hand Hygiene Monitor · we would welcome your questions</p><p style="margin-top:30px">Team 16 · Parth Choudhari · Sumukh Chourasia · Heli Gandhi · Soumya Mehar</p></div>
+</section>
+
+<section class="scene pitch" data-chapter="" aria-label="Appendix: moments">
+  <p class="kick">Appendix</p>
+  <h2>Results for each moment on the locked films</h2>
+  <table>
+    <tr><th>WHO moment</th><th class="r">Found</th><th>Note</th></tr>
+    <tr><td>1 · Before touching a patient</td><td class="r">4 of 14</td><td>Weak; needs a fixed camera and floor corners that are known, not guessed</td></tr>
+    <tr><td>2 · Before a clean or aseptic task</td><td class="r">0 of 1</td><td>Too few examples to judge</td></tr>
+    <tr><td>3 · After body fluid exposure</td><td class="r">0 of 7</td><td>Not working yet; fluid-task cue planned</td></tr>
+    <tr><td>4 · After touching a patient</td><td class="r">7 of 11</td><td>Strongest moment</td></tr>
+    <tr><td>5 · After touching patient surroundings</td><td class="r">2 of 3</td><td>Few examples</td></tr>
+  </table>
+  <p class="pfoot">The films are training videos that cut between cameras, so each bed's floor corners had to be guessed. The system is built for one fixed camera: that is why the mock ward comes first.</p>
+</section>
+
+<section class="scene pitch" data-chapter="" aria-label="Appendix: credits">
+  <p class="kick">Appendix</p>
+  <h2>Credits and licences</h2>
+  <ul class="dots">
+    <li>Ward clips: Hand Hygiene Australia film, © HHA, all rights reserved. Shown privately with credit; this deck must not be uploaded or published.</li>
+    <li>Wash videos: METC (CC BY 4.0) and the Kaggle Hand Wash Dataset (CC BY-SA 4.0).</li>
+    <li>Touch training: 4D-OR dataset (CC BY-NC, academic). Rub training: NTU RGB+D (academic use only, not redistributed).</li>
+    <li>Ready-made models: MediaPipe, DINOv2, YOLO11, ByteTrack, Qwen3-VL, used unchanged.</li>
+    <li>Staff names in the alerts and dashboard are fictional example data.</li>
+  </ul>
+</section>
+
+<nav aria-label="Chapters"><ol id="chapters"></ol><div class="group">
+  <button class="ctl" id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
+  <button class="ctl" id="play" aria-label="Play the whole story"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></button>
+  <button class="ctl" id="next" aria-label="Next scene"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
+  <button class="ctl" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
+</div></nav>
+</div>
+
+<script src="data/rubs.js"></script>
+<script src="data/moments.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const CLIPS = window.CLIPS, RUBS = window.RUBS, SPEED = 3, PACE = .6;          // SPEED: how fast the two hand wash videos play; PACE: below 1, the drawn scenes and the waits are shorter
+const TICK = '<svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>';
+const STAFF = {
+  doctor: { name:"Dr. Arjun Rao", role:"Ward doctor, badge 0427" },
+  nurse:  { name:"Meera Joshi", role:"Ward nurse, badge 0471" },
+  admin:  { name:"Kavita Nair", role:"Charge nurse, nurse station" },
+};
+
+/* ---------- people: drawn facing right, feet at 0,0, about 240 high ---------- */
+const LOOKS = {
+  doctor: { top:"#ffffff", line:"#a9bac3", legs:"#34495e", skin:"#b97f58", hair:"#221b18", shirt:"#5b9bd5", back:"#dbe8f8" },
+  nurse:  { top:"#3a8fb0", line:"#296f8b", legs:"#2f7a98", skin:"#a56d48", hair:"#2a1c15", shirt:"#a56d48", back:"#d8efee" },
+  admin:  { top:"#4a5a78", line:"#35425b", legs:"#2d3646", skin:"#c58d66", hair:"#4a3527", shirt:"#ffffff", back:"#e2e6ee" },
+};
+function figure(kind) {
+  const c = LOOKS[kind], long = kind === "doctor" ? -72 : -94;
+  const leg = side => `<g transform="translate(${side === "f" ? 5 : -5} -102)"><g class="leg ${side}"><path d="M0 0 V88" stroke="${c.legs}" stroke-width="19" stroke-linecap="round"${side === "b" ? ' opacity=".82"' : ""}/><path d="M-10 90 H8 Q22 92 22 102 H-10 Z" fill="#22303a"/></g></g>`;
+  const sleeve = y => `<path d="M0 0 V${y}" stroke="${c.line}" stroke-width="18" stroke-linecap="round"/><path d="M0 0 V${y}" stroke="${c.top}" stroke-width="15" stroke-linecap="round"/>`;
+  const arm = side => `<g transform="translate(${side === "f" ? -3 : 5} -172)"><g class="arm ${side}">${sleeve(32)}<g transform="translate(0 32)"><g class="fore ${side}"><circle cy="38" r="8.5" fill="${c.skin}"/>${sleeve(26)}</g></g></g></g>`;
+  const extra = { doctor:`<path d="M-8 -189 Q-6 -152 10 -150 Q18 -152 14 -188" fill="none" stroke="#22303a" stroke-width="3.5"/><circle cx="10" cy="-146" r="5" fill="#8fa3ae" stroke="#22303a" stroke-width="2"/><path d="M15 -140 L17 -76" stroke="${c.line}" stroke-width="2"/>`,
+    nurse:"", admin:`<path d="M10 -184 L14 -150 L18 -184" fill="#b3261e"/>` }[kind];
+  const hair = { doctor:`<path d="M-17 -206 Q-22 -240 6 -239 Q28 -236 24 -217 Q12 -226 -2 -222 Q-4 -212 -9 -204 Z" fill="${c.hair}"/>`,
+    nurse:`<circle cx="-19" cy="-222" r="10" fill="${c.hair}"/><path d="M-16 -204 Q-20 -238 6 -237 Q26 -234 24 -218 Q10 -226 -3 -220 Q-5 -210 -9 -203 Z" fill="${c.hair}"/><path d="M-12 -232 Q4 -248 22 -233 L19 -226 Q4 -236 -9 -225 Z" fill="#fff" stroke="#b7c6ce" stroke-width="1.5"/><path d="M5 -240 v7 M1.500 -236.500 h7" stroke="#c62828" stroke-width="2.500"/>`,
+    admin:`<path d="M-17 -190 Q-24 -240 6 -239 Q28 -236 24 -216 Q10 -226 -2 -220 Q-2 -202 -8 -188 Z" fill="${c.hair}"/>` }[kind];
+  return `<g class="body">${arm("b")}${leg("b")}${leg("f")}<rect x="-6" y="-200" width="15" height="20" fill="${c.skin}"/><path d="M-19 -182 Q0 -194 20 -183 L24 ${long} Q0 ${long + 7} -23 ${long} Z" fill="${c.top}" stroke="${c.line}" stroke-width="2"/><path d="M2 -188 L13 -152 L20 -184 Z" fill="${c.shirt}"/>${extra}
+    <rect x="9" y="-134" width="13" height="17" rx="2" fill="#fff" stroke="#1f5fbf" stroke-width="2"/><rect x="12" y="-130" width="7" height="6" fill="#1f5fbf"/>
+    <ellipse cx="4" cy="-213" rx="19" ry="21" fill="${c.skin}"/><path d="M21 -216 q7 6 0 8" fill="${c.skin}"/><circle cx="-5" cy="-211" r="4.500" fill="${c.skin}" stroke="${c.hair}" stroke-opacity=".25"/><circle cx="14" cy="-215" r="2.300" fill="#22303a"/><path d="M11 -202 q5 4 9 0" stroke="#22303a" stroke-width="2" fill="none" stroke-linecap="round"/>${hair}${arm("f")}</g>`;
+}
+/* ---------- rooms: floor line at 400 ---------- */
+const G = "#0b3f3a";
+const room = (a, b) => `<rect x="${a}" y="-300" width="${b - a}" height="700" fill="#eef5f1"/><rect x="${a}" y="292" width="${b - a}" height="108" fill="#d7e6df"/><rect x="${a}" y="288" width="${b - a}" height="5" fill="#b6cdc3"/><rect x="${a}" y="400" width="${b - a}" height="200" fill="#c4d2cc"/><rect x="${a}" y="395" width="${b - a}" height="9" fill="#8fa9a0"/>`;
+const sign = (x, y, w, t) => `<rect x="${x - w / 2}" y="${y}" width="${w}" height="32" rx="3" fill="${G}"/><text x="${x}" y="${y + 22}" class="sign">${t}</text>`;
+const reader = (id, x, y) => `<g transform="translate(${x} ${y})" class="rfid" id="${id}"><circle class="ring" r="16"/><circle class="ring" r="16"/><rect x="-19" y="-28" width="38" height="56" rx="7" fill="${G}"/><path d="M-8 -6 q8 -9 16 0 M-5 1 q5 -6 10 0" stroke="#8be0bb" stroke-width="3" fill="none" stroke-linecap="round"/><circle class="led" cy="15" r="5"/></g>`;
+const door = id => `<g id="${id}"><rect x="32" y="118" width="136" height="284" fill="#5f7d74"/><rect x="42" y="128" width="116" height="272" fill="#2c4b45"/><rect x="74" y="128" width="84" height="244" fill="#3c6059"/><g transform="translate(42 0)"><g class="leaf"><rect y="128" width="116" height="272" fill="#5aa08f" stroke="#3d7c6d" stroke-width="2"/><rect x="40" y="158" width="36" height="92" rx="5" fill="#e2f2ec" stroke="#3d7c6d" stroke-width="2"/><rect x="92" y="262" width="8" height="38" rx="4" fill="#eef5f1"/><rect y="352" width="116" height="46" fill="#8fbfb2"/></g></g></g>${sign(100, 76, 108, "Ward 3")}`;
+const sink = (id, top) => `<g id="${id}"><rect x="470" y="334" width="190" height="104" rx="4" fill="#fbfdfc" stroke="#9db4ab" stroke-width="2"/><path d="M565 346 V436 M545 384 V400 M585 384 V400" stroke="#9db4ab" stroke-width="3"/><rect x="460" y="322" width="210" height="16" rx="4" fill="#86a097"/><path d="M490 322 Q494 350 530 350 H582 Q600 350 604 322 Z" fill="#fff" stroke="#86a097" stroke-width="2"/><path d="M584 322 V272 Q584 256 568 256 H546 V270" fill="none" stroke="#5f7d74" stroke-width="9" stroke-linecap="round"/><g class="run"><path class="drops" d="M546 276 V324" stroke="#4aa8e0" stroke-width="7"/><circle cx="526" cy="300" r="6" fill="#fff" stroke="#8cc8ea"/><circle cx="560" cy="292" r="4" fill="#fff" stroke="#8cc8ea"/><circle cx="538" cy="284" r="4" fill="#fff" stroke="#8cc8ea"/></g><rect x="622" y="282" width="26" height="40" rx="5" fill="#2f8f7a"/><path d="M635 282 V272 H620" stroke="${G}" stroke-width="6" fill="none" stroke-linecap="round"/><g class="run"><polygon points="546,158 478,330 616,330" fill="#0e7a55" opacity=".16"/></g><path d="M546 ${top} V124" stroke="#86a097" stroke-width="5"/><rect x="516" y="120" width="60" height="32" rx="5" fill="${G}"/><circle cx="546" cy="152" r="10" fill="#33504a" stroke="#fff" stroke-width="2.5"/></g>`;
+const gel = (id, x) => `<g id="${id}" transform="translate(${x - 558} 0)"><rect x="536" y="232" width="44" height="66" rx="6" fill="#fff" stroke="#86a097" stroke-width="2"/><rect x="544" y="242" width="28" height="26" rx="3" fill="#8fcdb9"/><rect x="550" y="298" width="16" height="9" fill="${G}"/><g class="run"><path class="drops" d="M558 309 V332" stroke="#4aa8e0" stroke-width="6"/></g></g>`;
+const ceiling = x => `<path d="M${x} -90 V14" stroke="#86a097" stroke-width="6"/><path d="M${x - 30} 14 A30 30 0 0 0 ${x + 30} 14 Z" fill="${G}"/><circle cx="${x}" cy="32" r="8" fill="#33504a" stroke="#fff" stroke-width="2"/>`;
+const exit = `<rect x="846" y="128" width="130" height="274" fill="#5f7d74"/><rect x="856" y="138" width="110" height="264" fill="#f8fbf9"/><rect x="856" y="330" width="110" height="72" fill="#dde8e3"/><rect x="886" y="318" width="80" height="30" rx="6" fill="#a3cfc2"/><rect x="932" y="300" width="34" height="20" rx="8" fill="#fff" stroke="#b6c9c1"/><rect x="876" y="286" width="7" height="92" fill="#86a097"/>${sign(911, 84, 130, "To the beds")}`;
+const plant = x => `<g transform="translate(${x - 231} 0)"><rect x="214" y="352" width="34" height="50" rx="4" fill="#a8734d"/><path d="M231 354 Q204 320 214 286 Q232 306 231 354 Q226 300 242 270 Q252 306 231 354 Q246 316 264 304 Q262 338 231 354" fill="#2f8f5f"/></g>`;
+const monitor = (x, y) => `<g transform="translate(${x} ${y})"><rect width="66" height="50" rx="4" fill="${G}"/><path class="ecg" d="M5 28 H20 L26 12 L34 42 L40 28 H61" fill="none" stroke="#3ddc91" stroke-width="3"/></g>`;
+function bed(x, name, area, cloth, hair, skin) {
+  return `${area ? `<rect id="${area}" class="area" x="${x - 58}" y="100" width="356" height="416" rx="14"/>` : ""}${name ? sign(x + 122, 120, 100, name) : ""}${monitor(x + 214, 178)}
+    <g transform="translate(${x} 440)"><circle cx="22" cy="-7" r="8" fill="#33504a"/><circle cx="232" cy="-7" r="8" fill="#33504a"/><path d="M22 -14 V-52 M232 -14 V-52 M22 -34 H232" stroke="#86a097" stroke-width="6"/><rect x="6" y="-60" width="244" height="10" rx="3" fill="#86a097"/><rect x="6" y="-88" width="242" height="30" rx="9" fill="#fff" stroke="#b6c9c1" stroke-width="2"/>
+    <rect x="248" y="-146" width="10" height="106" rx="4" fill="#5f7d74"/><rect x="186" y="-112" width="60" height="26" rx="11" fill="#fff" stroke="#b6c9c1" stroke-width="2"/><path d="M150 -88 Q160 -114 196 -108 L200 -88 Z" fill="#e9d5cb"/>
+    <ellipse cx="212" cy="-122" rx="19" ry="17" fill="${skin}"/><path d="M204 -138 Q228 -146 234 -124 Q234 -112 226 -108 Q226 -126 204 -138 Z" fill="${hair}"/><path d="M203 -124 q3 3 6 0" stroke="#3a2a20" stroke-width="2" fill="none"/>
+    <path d="M8 -86 Q14 -112 52 -108 Q110 -126 160 -112 Q176 -106 174 -86 V-66 H8 Z" fill="${cloth}"/><path d="M8 -80 Q90 -92 174 -78" stroke="#fff" stroke-width="3" opacity=".5" fill="none"/><path d="M164 -104 Q140 -98 128 -108" stroke="${skin}" stroke-width="11" stroke-linecap="round" fill="none"/><rect x="-4" y="-116" width="10" height="72" rx="4" fill="#5f7d74"/></g>`;
+}
+const person = id => `<g id="${id}" class="who"></g>`;
+const ONE = ["#8fc7ba", "#3a2a20", "#c58d66"], TWO = ["#a9c6dc", "#9aa3a8", "#d9a77f"];
+$("r-title").innerHTML = room(300, 1200) + sink("k0", -300) + reader("q0", 720, 226) + plant(880) + person("t-dr");
+$("r-solution").innerHTML = room(-100, 1400) + `<g transform="translate(-330 0)">${sink("k1", 100)}${reader("q1", 710, 226)}</g>` + bed(970, "", "", ...ONE) + reader("q2", 944, 226)
+  + `<path class="wire" data-s="1" pathLength="1" d="M616 452 H372"/><path class="part tip" data-s="2" d="M384 438 L368 452 L384 466"/><path class="wire" data-s="3" pathLength="1" d="M684 452 H944"/><path class="part tip" data-s="4" d="M932 438 L948 452 L932 466"/>` + person("o-dr");
+$("r-station").innerHTML = room(0, 1300) + door("door") + plant(231) + sink("sink", 60) + sign(546, 34, 150, "Wash station") + reader("q3", 710, 226) + exit + person("p-nu") + person("p-dr");
+$("r-ward").innerHTML = room(0, 1300) + bed(180, "Bed 1", "a1", ...ONE) + reader("q4", 162, 210) + bed(690, "Bed 2", "a2", ...TWO) + reader("q5", 672, 210) + ceiling(812) + gel("gel", 572) + person("w-dr");
+$("r-alert").innerHTML = room(0, 1300) + bed(180, "Bed 1", "a3", ...ONE) + reader("q6", 162, 210) + gel("gel2", 620)
+  + `<rect x="776" y="36" width="524" height="364" fill="#dfeae5"/><rect x="776" y="36" width="524" height="10" fill="#8fa9a0"/><rect x="770" y="36" width="14" height="564" fill="#8fa9a0"/>`
+  + `<rect x="934" y="84" width="326" height="206" rx="6" fill="${G}"/><rect x="944" y="94" width="306" height="186" fill="#fff"/><text x="962" y="124" style="font-size:17px;fill:#4b615b">Nurse station, Ward 3</text><g id="note" class="part"><rect x="944" y="140" width="306" height="140" fill="#cf3026"/><text x="962" y="180" style="font-size:26px;font-weight:700;fill:#fff">Hand rub missed</text><text x="962" y="214" style="font-size:20px;fill:#fff">${STAFF.doctor.name}</text><text x="962" y="244" style="font-size:20px;fill:#fff">From Bed 2 to Bed 1</text></g>`
+  + person("a-ad") + `<rect x="934" y="352" width="316" height="14" rx="3" fill="#86a097"/><rect x="948" y="366" width="288" height="86" fill="#fbfdfc" stroke="#9db4ab" stroke-width="2"/><text x="1092" y="404" style="font-size:20px;font-weight:700;text-anchor:middle">${STAFF.admin.name}</text><text x="1092" y="430" style="font-size:17px;text-anchor:middle;fill:#4b615b">${STAFF.admin.role}</text>` + person("a-dr");
+for (const [id, kind] of [["t-dr", "doctor"], ["o-dr", "doctor"], ["p-dr", "doctor"], ["p-nu", "nurse"], ["w-dr", "doctor"], ["a-dr", "doctor"], ["a-ad", "nurse"]]) $(id).innerHTML = `<g class="flip">${figure(kind)}</g>`;
+
+/* ---------- moving the people ---------- */
+let acts = [], film = null, skipTime = null;                    // steps still to come; how to finish the video that plays; the clock while skipping
+function later(ms, f, kind = "") {                              // kind: "next" moves to the next scene, "tidy" is not worth waiting for
+  const a = { at: (skipTime ?? performance.now()) + ms * PACE, f, kind };
+  a.timer = setTimeout(() => { drop(a); f(); }, ms * PACE); acts.push(a);
+}
+function drop(a) { clearTimeout(a.timer); acts = acts.filter(x => x !== a); }
+function stop() { acts.forEach(drop); film = null; }
+function skip() {                                               // as in PowerPoint: jumps to the end of what is moving. False if nothing moves
+  const moving = () => film || acts.some(a => !a.kind);
+  if (!moving()) return false;
+  $("stage").classList.add("still"); skipTime = performance.now();
+  while (moving()) {
+    if (film) { const finish = film; film = null; finish(); continue; }
+    const a = acts.filter(x => x.kind !== "next").sort((p, q) => p.at - q.at)[0];
+    drop(a); skipTime = a.at; a.f();
+  }
+  skipTime = null; acts.filter(a => a.kind === "next").forEach(drop); onward(4);
+  void $("stage").offsetWidth; setTimeout(() => $("stage").classList.remove("still"), 60);
+  return true;
+}
+const act = list => list.forEach(([ms, f]) => later(ms, f));
+const on = (id, yes) => $(id).classList.toggle("on", yes);
+function stand(id, x, y, opacity = 1) { const g = $(id); g.at = x; g.style.transition = "none"; g.setAttribute("class", "who"); g.style.transform = `translate(${x}px,${y}px)`; g.style.opacity = opacity; void g.getBoundingClientRect(); g.style.transition = ""; }
+function pose(id, name) { const g = $(id); g.classList.remove("walk", "wash", "reach"); if (name) g.classList.add(name); }
+function walk(id, x, y, ms) { const g = $(id); pose(id, "walk"); g.classList.toggle("left", x < g.at); g.at = x; g.style.opacity = 1; g.style.transitionDuration = `${ms * PACE}ms, .5s`; g.style.transform = `translate(${x}px,${y}px)`; later(ms, () => pose(id)); }
+function ping(id) { $(id).classList.add("ping"); later(2600, () => $(id).classList.remove("ping"), "tidy"); }
+function badge(id, who) { const b = $(id); on(id, !!who); if (!who) return; b.querySelector(".pic").innerHTML = `<svg viewBox="-62 -250 124 76" preserveAspectRatio="xMidYMax slice">${figure(who)}</svg>`; b.querySelector("b").textContent = STAFF[who].name; b.querySelector("span").textContent = STAFF[who].role; }
+function state(id, cls, title, text) { $(id).className = "state " + cls; $(id).innerHTML = `<b>${esc(title)}</b>${esc(text)}`; }
+
+/* ---------- scenes ---------- */
+const oneByOne = (parts, every) => document.querySelectorAll(parts).forEach((p, i) => { p.classList.remove("on"); later(500 + i * every, () => p.classList.add("on")); });
+const SCENES = {
+  "s-title"() { stand("t-dr", 486, 478); pose("t-dr", "wash"); on("k0", true); },
+  "s-intro"() { oneByOne(".counts li", 1900); },
+  "s-photos"() { oneByOne(".photos img", 1100); },
+  "s-solution"() {
+    stand("o-dr", 650, 462); on("k1", true);
+    for (const p of document.querySelectorAll("#s-solution [data-s]")) { p.classList.remove("on"); later(500 + 1300 * (p.dataset.s - 1), () => p.classList.add("on")); }
+  },
+  "s-station"() {
+    const wash = id => { pose(id, "wash"); on("sink", true); state("st1", "ok", "Camera on", "Checking every step of the hand wash"); };
+    const wait = () => { badge("id1"); state("st1", "", "Wash station", "Waiting for a badge"); }, gate = yes => $("door").classList.toggle("open", yes);
+    const read = who => { ping("q3"); badge("id1", who); state("st1", "", "Recognised", "Badge read at the basin"); };
+    wait(); gate(false); on("sink", false); stand("p-dr", 100, 446, 0); stand("p-nu", 100, 446, 0);
+    act([[400, () => gate(true)], [900, () => walk("p-dr", 486, 478, 2800)], [2300, () => gate(false)], [3800, () => read("doctor")], [5400, () => wash("p-dr")],
+      [8600, () => { on("sink", false); wait(); walk("p-dr", 915, 452, 2900); gate(true); }], [9200, () => walk("p-nu", 486, 478, 2800)], [10600, () => gate(false)], [11400, () => $("p-dr").style.opacity = 0],
+      [12100, () => read("nurse")], [13700, () => wash("p-nu")]]);
+  },
+  "s-board"() { board(0, 0); },
+  "s-arch1"() { oneByOne("#s-arch1 .pipe li", 350); },
+  "s-arch2"() { oneByOne("#s-arch2 .pipe li", 350); },
+  "s-market"() { oneByOne(".tiers li", 1500); },
+  "s-partners"() { oneByOne(".partners li", 900); },
+  "s-accuracy"() { document.querySelectorAll("#scores i").forEach(b => { b.style.width = 0; later(250, () => b.style.width = b.dataset.w + "%"); }); },
+  "s-live"() {
+    let left = 2;
+    for (const v of document.querySelectorAll(".pair video")) {
+      const done = () => { v.onended = v.ontimeupdate = null; v.pause(); if (!--left) onward(3); };
+      v.currentTime = 0; v.onended = done; v.play().catch(() => {});
+      v.ontimeupdate = () => { if (v.currentTime >= (v.dataset.stop || 1e9)) done(); };       // data-stop: the second to stop at
+    }
+  },
+  "s-ward"() {
+    const area = (n, c) => ["a1", "a2"].forEach((a, i) => $(a).setAttribute("class", "area " + (i + 1 === n ? c : "")));
+    badge("id2", "doctor"); area(0); on("gel", false); stand("w-dr", -30, 486); state("st2", "", "On the way", "Hands washed at the wash station");
+    act([[500, () => walk("w-dr", 262, 488, 2100)], [2700, () => { ping("q4"); area(1, "in"); state("st2", "ok", "Bed 1: hands clean", "May touch the patient"); }], [3900, () => pose("w-dr", "reach")],
+      [6900, () => { walk("w-dr", 512, 488, 1900); area(1, "due"); state("st2", "due", "Hand rub due", "Leaving Bed 1 after touching the patient"); }], [9000, () => { pose("w-dr", "wash"); on("gel", true); }],
+      [10800, () => { on("gel", false); area(0); state("st2", "ok", "Hands clean", "Hand rub done on time"); }], [12400, () => walk("w-dr", 772, 488, 1900)],
+      [14400, () => { ping("q5"); area(2, "in"); state("st2", "ok", "Bed 2: hands clean", "May touch the patient"); }], [15400, () => pose("w-dr", "reach")]]);
+  },
+  "s-moments"() { $("moments").querySelectorAll("li").forEach(l => l.classList.remove("ok")); moment(0); },
+  "s-missed"() {
+    const c = CLIPS.missed, li = [...$("chain").children];
+    li.forEach(l => l.classList.remove("on")); on("found", false); $("found").querySelector("span").textContent = c.why;
+    run($("s-missed"), c.file, [[Math.max(0, c.at - 1.2), () => li[0].classList.add("on")], [c.at, () => li[1].classList.add("on")], [c.judged - 1, () => li[2].classList.add("on")], [c.judged, () => on("found", true)]], () => onward(5));
+  },
+  "s-alert"() {
+    const area = c => $("a3").setAttribute("class", "area " + c);
+    area(""); on("note", false); on("gel2", false); stand("a-dr", 720, 488); stand("a-ad", 876, 478);
+    act([[600, () => walk("a-dr", 420, 488, 2300)], [2700, () => area("miss")], [3000, () => on("note", true)],
+      [5400, () => walk("a-dr", 574, 488, 1200)], [6800, () => { pose("a-dr", "wash"); on("gel2", true); }], [9600, () => { on("gel2", false); area(""); walk("a-dr", 400, 488, 1300); }], [11000, () => { area("in"); pose("a-dr", "reach"); }]]);
+  },
+};
+/* the hand wash videos, with the app's own recorded output */
+const STEPS = ["palm to palm", "back of hands", "between fingers", "backs of fingers", "thumbs", "fingertips"];
+function rub(s) {
+  const data = RUBS[s.dataset.rub], r = data.result, v = s.querySelector("video"), good = r.passed, out = s.querySelector(".verdict");
+  s.querySelector("h3").textContent = STAFF[good ? "doctor" : "nurse"].name; out.classList.remove("on");
+  s.querySelector(".steps").innerHTML = STEPS.map(x => `<li>${TICK}<span>${cap(x)}</span><span class="t num">0 s</span><i></i></li>`).join("");
+  const rows = [...s.querySelectorAll(".steps li")];
+  const tick = () => {
+    const f = data.frames.filter(x => x.t <= v.currentTime).pop() || data.frames[0];
+    rows.forEach((li, i) => { const sec = f.seconds[i + 1] || 0; li.className = (f.covered.includes(i + 1) ? "done " : "") + (f.phase === "rubbing" && f.step === i + 1 ? "now" : ""); li.querySelector("i").style.width = Math.min(100, sec * 10) + "%"; li.querySelector(".t").textContent = Math.round(sec) + " s"; });
+  };
+  const end = () => {
+    tick(); rows.forEach((li, i) => { li.classList.remove("now"); if (r.steps_missed.includes(i + 1)) { li.className = "miss"; li.querySelector(".t").textContent = "missed"; } });
+    out.querySelector("b").textContent = good ? "Passed" : "Not complete";
+    out.querySelector("span").textContent = good ? `${Math.round(r.duration_s)} seconds, every step done` : cap(r.steps_missed.map(k => STEPS[k - 1]).join(", ")) + " missed";
+    out.classList.add("on"); onward(5);
+  };
+  run(s, `videos/${s.dataset.rub}.mp4`, [], end, tick, SPEED);
+}
+function run(s, file, events, end, tick = () => {}, speed = 1) {       // plays a video and runs each event once, at its second
+  const v = s.querySelector("video"), todo = [...events].sort((a, b) => a[0] - b[0]);
+  s.querySelector(".film").classList.remove("lost");
+  v.onerror = () => { film = null; s.querySelector(".film").classList.add("lost"); todo.forEach(([, f], k) => later(600 + k * 1500, f)); later(600 + todo.length * 1500, end); };
+  v.ontimeupdate = () => { tick(); while (todo.length && v.currentTime >= todo[0][0]) todo.shift()[1](); };
+  const close = () => { film = null; while (todo.length) todo.shift()[1](); end(); };
+  v.onended = close;
+  film = () => { v.onended = v.ontimeupdate = null; v.pause(); v.currentTime = v.duration || 1e9; close(); };
+  v.src = file; v.playbackRate = v.defaultPlaybackRate = speed; v.play().catch(() => {});
+}
+const MOMENTS = ["Before touching a patient", "Before a clean procedure", "After body fluid risk", "After touching a patient", "After touching surroundings"];
+$("moments").innerHTML = MOMENTS.map((m, i) => `<li><button data-i="${i}"><span class="num">${i + 1}</span><span>${m}</span>${TICK}<span class="now"></span></button></li>`).join("");
+$("moments").onclick = e => { const b = e.target.closest("button"); if (b) { stop(); moment(+b.dataset.i); } };
+function moment(i) {
+  const c = CLIPS.moments[i], items = [...$("moments").children], li = items[i], now = li.querySelector(".now"), before = i < 2;
+  const say = (t, cls = "") => { now.textContent = t; now.className = "now " + cls; };
+  items.forEach((l, k) => l.classList.toggle("on", k === i)); li.classList.remove("ok");
+  say(before ? "Hands cleaned" : "In contact");
+  run($("s-moments"), c.file, [
+    ...(before ? [[c.at, () => say(i ? "The procedure starts" : "Touches the patient")]] : [[c.at, () => say("Leaves, hand rub due", "due")], [c.rub + .05, () => say("Rubbing hands")]]),
+    [Math.max(c.judged, c.at + 1), () => { say("Done correctly", "good"); li.classList.add("ok"); }]],
+    () => i < 4 ? later(1600, () => moment(i + 1)) : onward(4));
+}
+$("again").onclick = () => show(cur);
+$("scores").innerHTML = [["Palm to palm", 87], ["Back of hands", 86], ["Between fingers", 71], ["Backs of fingers", 86], ["Thumbs", 86], ["Fingertips", 93]]      // runs/final/report.md, METC test set
+  .map(([k, v]) => `<li><span>${k}</span><span class="track"><i data-w="${v}"></i></span><span class="v num">${v}</span></li>`).join("");
+
+/* costs slide, bed sensor kit ₹904: RC522 90, card 12, IR 35, PIR 49, load cell 150, HX711 50, buzzer 13, LED 5, HC-SR04 100 (₹504) + ESP32 400 */
+
+/* ---------- dashboard: example ward, staff and personal reports (fictional; real ones need the badge readers) ---------- */
+// staff: [name, role, [done, total] for each of the 5 moments, [hand washes passed, total], hand wash step often skipped]
+const WARDS = [
+  { name: "Ward 1", kind: "ICU", staff: [
+    ["Dr. Arjun Rao", "Ward doctor", [[18, 20], [6, 6], [3, 3], [17, 20], [9, 12]], [11, 12], "thumbs"],
+    ["Meera Joshi", "Nurse", [[34, 38], [12, 13], [9, 10], [30, 36], [14, 18]], [20, 24], "fingertips"],
+    ["Dr. Sana Iqbal", "Resident doctor", [[12, 16], [4, 5], [1, 2], [11, 16], [6, 9]], [7, 10], "between fingers"],
+    ["Rahul Verma", "Nurse", [[29, 30], [10, 10], [8, 8], [27, 30], [15, 16]], [22, 22], ""]] },
+  { name: "Ward 2", kind: "Surgical", staff: [
+    ["Dr. Kiran Shetty", "Surgeon", [[14, 15], [9, 9], [2, 2], [13, 15], [5, 7]], [9, 9], ""],
+    ["Priya Menon", "Nurse", [[26, 31], [8, 10], [6, 7], [22, 31], [10, 15]], [15, 19], "thumbs"],
+    ["Arif Khan", "Nursing assistant", [[10, 15], [0, 0], [5, 8], [9, 15], [7, 14]], [8, 13], "backs of fingers"]] },
+  { name: "Ward 3", kind: "Medicine", staff: [
+    ["Dr. Neha Kulkarni", "Physician", [[16, 19], [3, 3], [1, 1], [15, 19], [8, 10]], [10, 11], "fingertips"],
+    ["Sunita Das", "Nurse", [[31, 35], [7, 8], [10, 12], [28, 35], [16, 20]], [21, 23], "thumbs"],
+    ["Vikram Patil", "Nurse", [[22, 28], [5, 7], [4, 6], [19, 28], [9, 15]], [12, 17], "between fingers"]] },
+];
+const total = list => list.reduce(([a, b], [d, t]) => [a + d, b + t], [0, 0]);
+const share = ([d, t]) => Math.round(100 * d / t);
+const pctSpan = dt => `<span class="v num${share(dt) < 80 ? " low" : ""}">${share(dt)}%</span>`;
+let ward = 0;
+function board(w, p) {          // p: the selected person, or null
+  ward = w;
+  const W = WARDS[w], sums = W.staff.map(x => total(x[2]));
+  $("dw").innerHTML = WARDS.map((x, i) => `<li><button data-i="${i}" aria-pressed="${i === w}"><b>${x.name}</b><small>${x.kind}</small>${pctSpan(total(x.staff.map(y => total(y[2]))))}</button></li>`).join("");
+  $("dwh").textContent = `${W.name} staff`;
+  $("ds").innerHTML = W.staff.map((x, i) => `<li><button data-i="${i}" aria-pressed="${i === p}"><b>${esc(x[0])}</b><small>${esc(x[1])}</small>${pctSpan(sums[i])}</button></li>`).join("");
+  if (p === null) { $("dr").innerHTML = `<p class="hint">Select a staff member to see their report</p>`; return; }
+  const [name, role, m, [passed, washes], skips] = W.staff[p], all = sums[p];
+  $("dr").innerHTML = `<h4>${esc(name)}</h4><p class="who">${esc(role)} · ${W.name}, ${W.kind}</p>
+    <div class="score"><b class="num${share(all) < 80 ? " low" : ""}">${share(all)}%</b><span>hand hygiene done at ${all[0]} of ${all[1]} moments</span></div>
+    ${MOMENTS.map((k, i) => { const [d, t] = m[i]; return `<div class="mrow"><span>${i + 1}. ${k}</span>${t ? `<span class="track"><i style="width:${100 * d / t}%"></i><u style="width:${100 * (t - d) / t}%"></u></span>` : "<span></span>"}<span class="v num">${t ? `${d} of ${t}` : "none"}</span></div>`; }).join("")}
+    <p class="washline">Hand wash: ${passed} of ${washes} passed${skips ? ` · often skips ${skips}` : " · no step skipped often"}</p>`;
+}
+$("dw").onclick = e => { const b = e.target.closest("button"); if (b) board(+b.dataset.i, null); };
+$("ds").onclick = e => { const b = e.target.closest("button"); if (b) board(ward, +b.dataset.i); };
+
+/* ---------- closing slide: ward accuracy from the recorded scenes (data/moments.js) ---------- */
+
+/* ---------- moving through the story ---------- */
+const scenes = [...document.querySelectorAll(".scene")], chapters = [...new Set(scenes.map(s => s.dataset.chapter).filter(Boolean))];
+let cur = 0, playing = false;
+$("chapters").innerHTML = chapters.map(c => `<li><button>${c}</button></li>`).join("");
+[...$("chapters").children].forEach((li, i) => li.firstChild.onclick = () => show(scenes.findIndex(s => s.dataset.chapter === chapters[i])));
+function onward(seconds) { if (playing && cur < scenes.length - 1) later(seconds * 1000, () => playing && show(cur + 1), "next"); }
+function show(i) {
+  cur = Math.max(0, Math.min(scenes.length - 1, i));
+  stop();
+  document.querySelectorAll("video").forEach(v => { v.onended = v.ontimeupdate = null; v.pause(); });
+  document.querySelectorAll(".ping").forEach(p => p.classList.remove("ping"));
+  scenes.forEach((s, k) => s.classList.toggle("on", k === cur));
+  [...$("chapters").children].forEach((li, k) => li.classList.toggle("on", chapters[k] === scenes[cur].dataset.chapter));
+  const s = scenes[cur];
+  if (s.dataset.rub) rub(s); else SCENES[s.id]?.();
+  if (s.dataset.hold) onward(+s.dataset.hold);
+}
+function setPlay(yes) { playing = yes; $("play").setAttribute("aria-label", yes ? "Pause the story" : "Play the whole story"); $("play").querySelector("path").setAttribute("d", yes ? "M6 4h4v16H6zM14 4h4v16h-4z" : "M7 4v16l13-8z"); }
+$("play").onclick = () => { setPlay(!playing); if (playing) show(cur || 1); };
+$("prev").onclick = () => show(cur - 1);
+const forward = () => skip() || show(cur + 1);
+$("next").onclick = forward;
+$("full").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+document.onkeydown = e => {
+  if (["ArrowRight", "PageDown"].includes(e.key)) forward();
+  if (["ArrowLeft", "PageUp"].includes(e.key)) show(cur - 1);
+  if (e.key === " " && e.target.tagName !== "BUTTON") { e.preventDefault(); $("play").click(); }
+  if (e.key === "f") $("full").click();
+};
+const fit = () => { const k = Math.min(innerWidth / 1600, innerHeight / 900); $("stage").style.transform = `scale(${k}) translate(-50%,-50%)`; };
+onresize = fit; fit(); show(0);
+}
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const lakh = n => "₹" + (n / 1e5).toLocaleString("en-IN", { maximumFractionDigits:2 }) + " lakh";
+
+/* ---------- budget: the only place amounts live; every table and total is computed ---------- */
+const ASK = 2950000;
+const CATS = [
+  ["A", "Training compute: workstation, storage, cloud", "#0b3f3a"], ["B", "Data: mock ward and labelling", "#0e7a55"], ["C", "Pilot ward equipment, at SUHRC", "#3a8fb0"],
+  ["D", "Team stipends", "#6a7fb0"], ["E", "Clinical, legal and IP", "#c98a00"], ["F", "Operations", "#8fa9a0"], ["G", "Contingency", "#b7c6ce"],
+];
+const BUDGET = [
+  ["A", "Workstation GPU: RTX 5090, 32 GB", 1, 290000],
+  ["A", "Workstation CPU: Ryzen 9 / Core i9, 16 cores", 1, 55000],
+  ["A", "Workstation RAM: 128 GB DDR5 (4 × 32 GB)", 1, 45000],
+  ["A", "Workstation motherboard", 1, 35000],
+  ["A", "Workstation NVMe SSD, 4 TB", 2, 25000],
+  ["A", "Workstation power supply, 1200 W Platinum", 1, 22000],
+  ["A", "Workstation case and cooling", 1, 18000],
+  ["A", "Online UPS, 3 kVA (protects long training runs)", 1, 40000],
+  ["A", "Cloud GPU, A100 80 GB: big runs if SIU's DGX is unavailable (hours)", 770, 226],
+  ["A", "Cloud storage for those runs, ~2 TB (months)", 12, 4000],
+  ["A", "Data transfer", 1, 20000],
+  ["A", "Network storage (NAS): 2 × 12 TB drives on campus, so raw video never leaves campus", 1, 85000],
+  ["A", "Experiment tracking and software licences", 1, 25000],
+  ["B", "Mock ward: hospital bed rental, mannequin, props, dispensers", 1, 100000],
+  ["B", "Fixed IP cameras with mounts, for recording", 4, 6000],
+  ["B", "Actor honoraria (nursing students), sessions", 24, 2000],
+  ["B", "Annotators, 2 people × 6 months", 12, 10000],
+  ["B", "Infection-control nurse review of labels, months", 12, 4000],
+  ["C", "Ward AI computer (GPU)", 1, 150000],
+  ["C", "Extra cameras, only where existing CCTV cannot see a bed", 5, 4000],
+  ["C", "Bed sensor kits", 20, 904],
+  ["C", "Wash stations", 2, 6000],
+  ["C", "Cabling, link to the CCTV recorder, installation", 1, 50000],
+  ["D", "Team stipends, 4 people × 12 months", 48, 20000],
+  ["E", "Ethics committee review and study documents", 1, 50000],
+  ["E", "Privacy (DPDP) and legal review", 1, 60000],
+  ["E", "Equipment insurance, 12 months", 1, 15000],
+  ["F", "Travel to the hospital, months", 12, 3000],
+  ["F", "Consumables: sanitiser, soap, gloves, props", 1, 20000],
+  ["F", "Conference, demo day and printing", 1, 30000],
+];
+const sub = BUDGET.reduce((s, [, , q, u]) => s + q * u, 0);
+BUDGET.push(["G", "Contingency: price changes, a failed part, extra cloud hours", 1, ASK - sub]);
+const tot = c => BUDGET.filter(b => b[0] === c).reduce((s, [, , q, u]) => s + q * u, 0);
+const total = BUDGET.reduce((s, [, , q, u]) => s + q * u, 0);
+console.assert(total === ASK, "budget total", total);
+console.assert((ASK - sub) / sub >= .08, "contingency below 8%", ASK - sub);
+
+$("ask").textContent = lakh(ASK).replace(" lakh", " L");
+$("ask-words").textContent = `${inr(ASK)} (twenty-nine lakh fifty thousand rupees), of which ${lakh(tot("A"))} for training compute`;
+
+$("stack").innerHTML = CATS.map(([c, , col]) => `<span style="width:${tot(c) / total * 100}%;background:${col}">${tot(c) / total >= .07 ? Math.round(tot(c) / total * 100) + "%" : ""}</span>`).join("");
+$("legend").innerHTML = CATS.map(([c, n, col]) => `<li><i style="background:${col}"></i>${c} · ${n}<span class="num">${inr(tot(c))}</span><small class="num">${(tot(c) / total * 100).toFixed(1)}%</small></li>`).join("")
+  + `<li style="font-weight:800;border:0"><i></i>Total cash ask<span class="num">${inr(total)}</span><small>100%</small></li>`;
+
+const sheet = cats => `<tr><th>Item</th><th class="r">Qty</th><th class="r">Unit</th><th class="r">Amount</th></tr>` + cats.map(c => {
+  const [, n] = CATS.find(k => k[0] === c);
+  return `<tr class="cat"><td>${c} · ${n}</td><td></td><td></td><td class="r num">${inr(tot(c))}</td></tr>`
+    + BUDGET.filter(b => b[0] === c).map(([, item, q, u]) => `<tr><td>${item}</td><td class="r num">${q.toLocaleString("en-IN")}</td><td class="r num">${inr(u)}</td><td class="r num">${inr(q * u)}</td></tr>`).join("");
+}).join("");
+$("sheet1").innerHTML = sheet(["A", "B"]).replace(/<td/g, '<td style="padding:3px 12px;font-size:18px"');
+$("sheet2").innerHTML = sheet(["C", "D", "E", "F", "G"]).replace(/<td/g, '<td style="padding:3px 12px;font-size:18px"')
+  + `<tr class="sum"><td>Total cash ask, 12 months</td><td></td><td></td><td class="r num">${inr(total)}</td></tr>`;
+
+const TRANCHES = [
+  ["T1 · On approval", 1400000, ["Training workstation, network storage, ward AI computer", "Mock ward set-up and recording cameras", "Team stipends, months 1–4"], "Mock ward recorded; first fixed-camera score for all 5 moments"],
+  ["T2 · Month 4, after the mock-ward score", 850000, ["Labelling, actors, clinical review", "Ethics and legal review; patent filed free through Patent Mitra", "Team stipends, months 5–8"], "Ethics approval; moments 1, 4 and 5 ≥ 70% found in the mock ward; patent filed"],
+  ["T3 · Month 8, after ethics approval", 700000, ["Pilot ward cameras, bed kits, wash stations", "Team stipends, months 9–12", "Contingency held until needed"], "Pilot running; results compared with WHO observation"],
+];
+console.assert(TRANCHES.reduce((s, t) => s + t[1], 0) === ASK, "tranches");
+$("tranches").innerHTML = TRANCHES.map(([h, a, uses, gate]) => `<div><h3>${h}</h3><p class="pbig num">${lakh(a).replace(" lakh", " L")}</p><ul class="dots">${uses.map(u => `<li>${u}</li>`).join("")}</ul><p style="margin-top:14px;font-size:19px"><b>Result to show:</b> ${gate}</p></div>`).join("");
+
+/* ---------- demo content ---------- */
+/* ---------- revenue: one 20-bed ward, and the break-even ramp ---------- */
+const BED = 999, STATION = 1499, BUNDLE = 1099, BEDS = 20, STATIONS = BEDS / 10;
+const separate = BEDS * BED + STATIONS * STATION, bundle = BEDS * BUNDLE;
+const serve = BEDS * 250 + 500, contrib = bundle - serve, FIXED = 150000;
+console.assert(separate === 22978 && bundle === 21980 && contrib === 16480, "ward economics");
+const pct = x => Math.round(x * 100) + "%";
+$("econ").innerHTML = `<tr><th>Per month, one 20-bed ward</th><th class="r">Separate</th><th class="r">Bundle</th></tr>
+  <tr><td>Ward module, 20 beds</td><td class="r num">${inr(BEDS * BED)}</td><td class="r num" rowspan="2" style="vertical-align:middle">${inr(bundle)}</td></tr>
+  <tr><td>Wash stations, 2</td><td class="r num">${inr(STATIONS * STATION)}</td></tr>
+  <tr class="cat"><td>Hospital pays</td><td class="r num">${inr(separate)}</td><td class="r num">${inr(bundle)} <span class="ptag">−${pct(1 - bundle / separate)}</span></td></tr>
+  <tr><td>Our cost to serve</td><td></td><td class="r num">−${inr(serve)}</td></tr>
+  <tr><td><b>Contribution</b> (gross margin)</td><td></td><td class="r num"><b>${inr(contrib)}</b> · ${pct(contrib / bundle)}</td></tr>
+  <tr><td>Per year</td><td></td><td class="r num"><b>${lakh(contrib * 12)}</b></td></tr>
+  <tr><td>One-time setup, paid by the hospital</td><td></td><td class="r num">${inr(250080)}</td></tr>`;
+const wards = m => m < 13 ? 0 : m <= 24 ? 1 + Math.floor(.5 * (m - 13)) : m <= 36 ? 6 + Math.floor(.75 * (m - 24)) : 15 + (m - 36);
+const SITE = 4 * STATION - 4 * 400, sites = m => Math.max(0, m - 12);   // one 4-station wash-only site a month from month 13
+const SETUP_MARGIN = Math.round(.15 * 250080);                          // 15% installation margin per new ward, one-time
+const plan = (fixed, wash, margin) => {
+  let be = 0, pay = 0, cum = 0, low = 0;
+  for (let m = 13; m <= 72; m++) {
+    const monthly = wards(m) * contrib + (wash ? sites(m) * SITE : 0);
+    cum += monthly - fixed + (margin ? (wards(m) - wards(m - 1)) * SETUP_MARGIN : 0); low = Math.min(low, cum);
+    if (!be && monthly >= fixed) be = m; if (!pay && cum >= 0) pay = m;
+  }
+  return { be, pay, low };
+};
+const LEAN = plan(FIXED, true, true), SLOW = plan(200000, false, false);
+console.assert(SITE === 4396 && LEAN.be === 24 && LEAN.pay === 31 && SLOW.be === 34 && SLOW.pay === 49, "break-even", LEAN, SLOW);
+$("be-h").textContent = `Break-even in month ${LEAN.be}: 12 months after our first paying customer`;
+$("be-gap").innerHTML = `<b>Funding after the grant:</b> the shortfall peaks at ${lakh(-LEAN.low)} and is fully recovered by month ${LEAN.pay}. We would cover it through SCEI and the Startup India Seed Fund Scheme. <b>Slower case</b> (fixed costs ₹2 L a month, wards only): break-even in month ${SLOW.be}.`;
+{ // chart: months 13-42, ₹ lakh per month
+  const val = m => wards(m) * contrib + sites(m) * SITE;
+  const X = m => 70 + (m - 13) / 29 * 900, Y = v => 420 - v / 5e5 * 390;
+  let g = "";
+  for (let v = 0; v <= 5e5; v += 1e5) g += `<line x1="70" x2="970" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3ebe7"/><text x="60" y="${Y(v) + 6}" text-anchor="end" font-size="16" fill="#4b615b">₹${v / 1e5} L</text>`;
+  for (const m of [13, 24, 36, 42]) g += `<text x="${X(m)}" y="448" text-anchor="${m === 42 ? "end" : "middle"}" font-size="16" fill="#4b615b">Month ${m}</text>`;
+  let d = ""; for (let m = 13; m <= 42; m++) { const y = Y(val(m)); d += m === 13 ? `M${X(m)} ${y}` : ` H${X(m)} V${y}`; }
+  g += `<line x1="70" x2="970" y1="${Y(FIXED)}" y2="${Y(FIXED)}" stroke="#4a6fd0" stroke-width="2" stroke-dasharray="8 6"/><text x="80" y="${Y(FIXED) - 10}" font-size="17" fill="#10231f">Fixed costs ₹1.5 L a month</text>`;
+  g += `<path d="${d}" fill="none" stroke="#0e7a55" stroke-width="2.5"/><text x="${X(42) - 6}" y="${Y(val(42)) - 12}" text-anchor="end" font-size="17" fill="#10231f">Monthly contribution: ${wards(42)} wards + ${sites(42)} wash-only sites</text>`;
+  g += `<circle cx="${X(LEAN.be)}" cy="${Y(val(LEAN.be))}" r="7" fill="#0e7a55" stroke="#fff" stroke-width="2"/><text x="${X(LEAN.be) + 12}" y="${Y(val(LEAN.be)) + 28}" font-size="17" font-weight="700" fill="#10231f">Break-even, month ${LEAN.be}</text>`;
+  for (let m = 13; m <= 42; m++) g += `<rect x="${X(m) - 15}" y="20" width="30" height="400" fill="transparent"><title>Month ${m}: ${wards(m)} wards + ${sites(m)} wash sites, contribution ${inr(val(m))} vs fixed ${inr(FIXED)}</title></rect>`;
+  $("be").innerHTML = g;
+}
+
+}
+</script>
+</body>
+</html>
