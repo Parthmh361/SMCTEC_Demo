@@ -265,6 +265,30 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
 .cols h3 { font-size:34px; margin-bottom:14px }
 .cols li { padding:19px 0; border-top:1px solid #2c6a60; font-size:25px; line-height:1.35 }
 @media (prefers-reduced-motion:reduce) { .walk *, .wash *, .run *, .rfid *, .ecg { animation:none !important } .who, .leaf, .wire { transition:none !important } }
+/* product name */
+#s-brand .brand { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center }
+#s-brand .logo { width:260px; height:260px; overflow:visible }
+#s-brand .ring { fill:none; stroke:rgba(139,224,187,.18); stroke-width:3 }
+#s-brand .scan { fill:none; stroke:#8be0bb; stroke-width:4; stroke-linecap:round; stroke-dasharray:22 78; transform-origin:100px 100px; animation:spin 4s linear infinite }
+#s-brand .shield { fill:#0e7a55; fill-opacity:0; stroke:#8be0bb; stroke-width:5; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1 }
+#s-brand .drop { fill:#e6f1ec; transform-origin:100px 116px; transform:scale(0) }
+#s-brand .tick { fill:none; stroke:#0b3f3a; stroke-width:9; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1 }
+#s-brand.on .shield { animation:draw 1.1s .2s ease-out forwards, fillin .6s 1.1s forwards }
+#s-brand.on .drop { animation:pop .5s 1.3s cubic-bezier(.3,1.5,.6,1) forwards }
+#s-brand.on .tick { animation:draw .45s 1.8s ease-out forwards }
+#s-brand h1 { margin-top:34px; font-size:150px; line-height:1; letter-spacing:-.045em; font-weight:750; opacity:0 }
+#s-brand h1 span { color:#8be0bb }
+#s-brand p { margin-top:14px; font-size:34px; color:#d6e6e0; opacity:0 }
+#s-brand p.line { font-size:26px; color:#8be0bb }
+#s-brand.on h1 { animation:rise2 .7s 1s ease-out forwards }
+#s-brand.on p { animation:rise2 .7s 1.5s ease-out forwards }
+#s-brand.on p.line { animation-delay:2.1s }
+@keyframes draw { to { stroke-dashoffset:0 } }
+@keyframes fillin { to { fill-opacity:1 } }
+@keyframes pop { to { transform:scale(1) } }
+@keyframes spin { to { transform:rotate(360deg) } }
+@keyframes rise2 { from { opacity:0; transform:translateY(20px) } to { opacity:1; transform:none } }
+@media (prefers-reduced-motion:reduce) { #s-brand * { animation:none !important; opacity:1 !important; stroke-dashoffset:0 !important; fill-opacity:1 !important } #s-brand .drop { transform:none } }
 .pitch .kick { font-size:18px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ok) }
 .pitch.dark .kick { color:#8be0bb }
 .pitch h1 { font-size:84px; line-height:1.02; letter-spacing:-.02em }
@@ -416,6 +440,20 @@ nav ol { gap:22px }
   <p>How can we ensure that healthcare workers follow proper hand hygiene practices at the right time, especially during patient interactions, without compromising patient privacy?</p>
 </section>
 
+<section class="scene dark" id="s-brand" data-chapter="Solution" data-hold="8" aria-label="Tracksafe">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 200 200" role="img" aria-label="Tracksafe logo: a shield holding a drop with a tick">
+      <circle class="ring" cx="100" cy="100" r="92"/><circle class="scan" cx="100" cy="100" r="92" pathLength="100"/>
+      <path class="shield" pathLength="1" d="M100 26 L158 48 V98 C158 138 132 162 100 176 C68 162 42 138 42 98 V48 Z"/>
+      <path class="drop" d="M100 60 C100 60 72 94 72 116 A28 28 0 0 0 128 116 C128 94 100 60 100 60 Z"/>
+      <path class="tick" pathLength="1" d="M87 116 L97 126 L115 104"/>
+    </svg>
+    <h1><span>Track</span>safe</h1>
+    <p>Hand Hygiene Monitor</p>
+    <p class="line">Who cleaned their hands. Every step. Every moment.</p>
+  </div>
+</section>
+
 <section class="scene" id="s-solution" data-chapter="Solution" data-hold="14">
   <svg class="room" id="r-solution" viewBox="-100 -230 1500 788" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A hospital in cross-section: wash station on the left, patient bed on the right, a doctor between them"></svg>
   <div class="head"><h2>One system, two modules</h2></div>
@@ -446,7 +484,7 @@ nav ol { gap:22px }
 
 <section class="scene dark" id="s-live" data-chapter="Wash station">
   <div class="head"><h2>Live test on a phone</h2></div>
-  <div class="pair"><video playsinline muted preload="auto" src="videos/test1.mp4"></video><video playsinline muted preload="auto" src="videos/test2.mp4" data-stop="41"></video></div>
+  <div class="pair"><video playsinline muted preload="auto" src="videos/hand_hygiene_demo.mp4"></video><video playsinline muted preload="auto" src="videos/test2.mp4" data-stop="41"></video></div>
 </section>
 
 <section class="scene" id="s-accuracy" data-chapter="Wash station" data-hold="15">
