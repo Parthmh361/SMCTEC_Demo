@@ -386,6 +386,7 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
 .pitch h1 { font-size:84px; line-height:1.02; letter-spacing:-.02em }
 .pitch .ptag { align-self:flex-start }
 nav ol { gap:22px }
+.pitch table.comp td.price { font-weight:700; color:var(--green) }
 .pitch table.c2 td { padding:5px 9px }
 #s-title p.team { position:absolute; left:72px; right:40px; bottom:48px; margin:0; font-size:20px; line-height:1.5; color:#b7d0c8 }
 #s-title p.team b { color:#fff }
@@ -424,25 +425,33 @@ nav ol { gap:22px }
   <div class="words"><h1>Hand Hygiene Monitor</h1><p>It knows who cleaned their hands, whether every step was done, and when it was missed.</p><p class="team">Seed funding request<br>Symbiosis International (Deemed University)<br><b>Team 16</b> · Parth Choudhari · Sumukh Chourasia<br>Heli Gandhi · Soumya Mehar · 14 December 2026</p></div>
 </section>
 
-<section class="scene" id="s-intro" data-chapter="Introduction" data-hold="11">
+<section class="scene" id="s-intro" data-chapter="Problem" data-hold="11">
   <div class="head"><h2>Introduction</h2></div>
   <p class="hai">Hospital Acquired Infections (HAIs)</p>
   <ul class="counts"><li><b>42.7 million</b>per year involved</li><li><b>~2 million</b>per year in India</li><li><b>~80,000</b>associated deaths</li></ul>
   <p class="small source">Sources: 42.7 million, Jha et al., BMJ Quality &amp; Safety, 2013 (all harm to hospital patients, not only infections).<br>India figures: widely quoted estimate (BD India, DailyRounds); we found no primary study.</p>
 </section>
 
-<section class="scene" id="s-question" data-chapter="Introduction" data-hold="5"><h2>Primary prevention method of HAIs?</h2></section>
+<section class="scene" id="s-question" data-chapter="Problem" data-hold="5"><h2>Primary prevention method of HAIs?</h2></section>
 
-<section class="scene" id="s-photos" data-chapter="Introduction" data-hold="7">
+<section class="scene" id="s-photos" data-chapter="Problem" data-hold="7">
   <div class="photos"><img src="images/wash1.jpg" alt="Soapy hands under a tap" style="object-position:32% 50%"><img src="images/wash2.jpg" alt="Hands rinsed over a basin" style="object-position:50% 50%"><img src="images/wash3.jpg" alt="Hands rubbed together at a basin" style="object-position:46% 50%"></div>
 </section>
 
-<section class="scene dark" id="s-statement" data-chapter="Problem statement" data-hold="13">
+<section class="scene dark" id="s-statement" data-chapter="Problem" data-hold="13">
   <div class="head"><h2>Problem statement</h2></div>
   <p>How can we ensure that healthcare workers follow proper hand hygiene practices at the right time, especially during patient interactions, without compromising patient privacy?</p>
 </section>
 
-<section class="scene dark" id="s-brand" data-chapter="Solution" data-hold="8" aria-label="Tracksafe">
+<section class="scene pitch" data-chapter="Competitors" data-hold="20" aria-label="Competitors">
+  <p class="kick">Competitor analysis</p>
+  <h2 style="font-size:40px">Today's options check the dispenser or the wash, never the moment at the bed</h2>
+  <table class="comp c2"><tr><th>Who</th><th>How it works</th><th>Checks wash technique</th><th>Knows the bedside moment</th><th>Hospital must add</th><th>Price</th><th>In India</th></tr><tr><td><b>Manual WHO audit</b> (today)</td><td>A nurse watches and fills a form</td><td>Partly</td><td>Yes, but only the moments watched</td><td>Nurse hours</td><td class="price">≈ ₹1,600+ of nurse time per area per month</td><td>Standard practice</td></tr><tr><td><b>Ecolab</b> Hand Hygiene Compliance Monitoring</td><td>Records dispenser use by person</td><td class="no">No</td><td class="no">No, counts uses</td><td>Connected dispensers and badges</td><td class="price">Quote only*</td><td>Sells in India</td></tr><tr><td><b>GOJO</b> PURELL SMARTLINK</td><td>Connected dispensers; app for observers</td><td class="no">No</td><td>Only through a human observer</td><td>Their dispensers</td><td class="price">Quote only*</td><td>Not found</td></tr><tr><td><b>DebMed</b> (SC Johnson Professional)</td><td>Counts soap and sanitiser uses</td><td class="no">No</td><td class="no">No, group rate</td><td>Their dispensers</td><td class="price">Quote only*</td><td>Not found</td></tr><tr><td><b>BioVigil</b></td><td>Badge senses alcohol on the hands at room entry and exit</td><td class="no">No</td><td>Room level only</td><td>A badge per staff member</td><td class="price">Quote only*</td><td>Not found</td></tr><tr><td><b>SureWash</b> (Glanta, Ireland)</td><td>Camera unit that coaches the WHO poses</td><td class="yes">Yes, in training</td><td class="no">No</td><td>A training cart or kiosk</td><td class="price">Quote only, per unit</td><td>Not found</td></tr><tr><td><b>Datakalp HAIgenie</b> (India)</td><td>AI camera above the sink; bedside rub device</td><td class="yes">Yes</td><td>Hand rubs only</td><td>Their camera units</td><td class="price">Not public</td><td>Pilots in labour rooms</td></tr></table>
+  <div class="edge"><b>The gap:</b> no product we found checks both the wash technique and the WHO moments at the bed, and electronic monitoring costs about ₹2,100–4,250 per bed per month in published estimates.</div>
+  <p class="pfoot" style="font-size:14px">*Electronic monitoring is sold on quote. Published estimates: about $300–600 per bed per year (≈ ₹2,100–4,250 per bed per month at ₹85 per $), plus $500 to over $2,000 per bed to install (Medline; Antimicrobial Stewardship &amp; Healthcare Epidemiology, 2022). Product details from public pages; not tested by us.</p>
+</section>
+
+<section class="scene dark" id="s-brand" data-chapter="USP" data-hold="8" aria-label="Tracksafe">
   <div class="brand">
     <svg class="logo" viewBox="0 0 200 200" role="img" aria-label="Tracksafe logo: a shield holding a drop with a tick">
       <circle class="ring" cx="100" cy="100" r="92"/><circle class="scan" cx="100" cy="100" r="92" pathLength="100"/>
@@ -456,7 +465,15 @@ nav ol { gap:22px }
   </div>
 </section>
 
-<section class="scene" id="s-solution" data-chapter="Solution" data-hold="14">
+<section class="scene pitch" data-chapter="USP" data-hold="20" aria-label="USP">
+  <p class="kick">Our USP · Tracksafe</p>
+  <h2 style="font-size:38px">Tracksafe checks both, on cameras the ward already has, at ₹999 per bed</h2>
+  <table class="comp c2"><tr><th>Who</th><th>How it works</th><th>Checks wash technique</th><th>Knows the bedside moment</th><th>Hospital must add</th><th>Price</th><th>In India</th></tr><tr><td><b>Manual WHO audit</b> (today)</td><td>A nurse watches and fills a form</td><td>Partly</td><td>Yes, but only the moments watched</td><td>Nurse hours</td><td class="price">≈ ₹1,600+ of nurse time per area per month</td><td>Standard practice</td></tr><tr><td><b>Ecolab</b> Hand Hygiene Compliance Monitoring</td><td>Records dispenser use by person</td><td class="no">No</td><td class="no">No, counts uses</td><td>Connected dispensers and badges</td><td class="price">Quote only*</td><td>Sells in India</td></tr><tr><td><b>GOJO</b> PURELL SMARTLINK</td><td>Connected dispensers; app for observers</td><td class="no">No</td><td>Only through a human observer</td><td>Their dispensers</td><td class="price">Quote only*</td><td>Not found</td></tr><tr><td><b>DebMed</b> (SC Johnson Professional)</td><td>Counts soap and sanitiser uses</td><td class="no">No</td><td class="no">No, group rate</td><td>Their dispensers</td><td class="price">Quote only*</td><td>Not found</td></tr><tr><td><b>BioVigil</b></td><td>Badge senses alcohol on the hands at room entry and exit</td><td class="no">No</td><td>Room level only</td><td>A badge per staff member</td><td class="price">Quote only*</td><td>Not found</td></tr><tr><td><b>SureWash</b> (Glanta, Ireland)</td><td>Camera unit that coaches the WHO poses</td><td class="yes">Yes, in training</td><td class="no">No</td><td>A training cart or kiosk</td><td class="price">Quote only, per unit</td><td>Not found</td></tr><tr><td><b>Datakalp HAIgenie</b> (India)</td><td>AI camera above the sink; bedside rub device</td><td class="yes">Yes</td><td>Hand rubs only</td><td>Their camera units</td><td class="price">Not public</td><td>Pilots in labour rooms</td></tr><tr class="us"><td><b>Tracksafe</b> (us)</td><td>Basin camera plus the ward's own CCTV</td><td class="yes">Yes, 96% of steps</td><td class="yes">All 5 moments (moment 3 weak; ward accuracy not yet measured)</td><td>A basin camera and one ward computer</td><td class="price"><b>₹999 per bed per month</b>; wash station ₹1,499</td><td>Built here; SUHRC pilot</td></tr></table>
+  <div class="edge"><b>Why Tracksafe:</b> wash technique and the 5 moments in one system · no badges or dispensers to retrofit · an alert while it can still be fixed · no video stored · priced for Indian hospitals</div>
+  <p class="pfoot" style="font-size:14px">*Electronic monitoring is sold on quote. Published estimates: about $300–600 per bed per year (≈ ₹2,100–4,250 per bed per month at ₹85 per $), plus $500 to over $2,000 per bed to install (Medline; Antimicrobial Stewardship &amp; Healthcare Epidemiology, 2022). Product details from public pages; not tested by us.</p>
+</section>
+
+<section class="scene" id="s-solution" data-chapter="Product" data-hold="14">
   <svg class="room" id="r-solution" viewBox="-100 -230 1500 788" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A hospital in cross-section: wash station on the left, patient bed on the right, a doctor between them"></svg>
   <div class="head"><h2>One system, two modules</h2></div>
   <div class="mod part" data-s="2" style="left:72px"><span>Module 1</span><h3>Wash station</h3><p>Who is washing, and is every step done?</p></div>
@@ -464,64 +481,64 @@ nav ol { gap:22px }
   <div class="then part" data-s="5">Something missed? An alert at the nurse station and an entry on the dashboard.</div>
 </section>
 
-<section class="scene" id="s-station" data-chapter="Wash station" data-hold="18">
+<section class="scene" id="s-station" data-chapter="Product" data-hold="18">
   <svg class="room" id="r-station" viewBox="0 -90 1300 686" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A doctor, then a nurse, come in and wash their hands. An RFID reader recognises each of them."></svg>
   <div class="head"><h2>The badge says who is at the basin</h2></div>
   <div class="side"><div class="id" id="id1"><div class="top"></div><div class="pic"></div><div class="txt"><b></b><span></span></div></div><div class="state" id="st1"></div></div>
 </section>
 
-<section class="scene" id="s-good" data-chapter="Wash station" data-rub="best_wash">
+<section class="scene" id="s-good" data-chapter="Product" data-rub="best_wash">
   <div class="head"><h2>The camera checks every step</h2></div>
   <div class="film" style="width:840px;height:630px"><video playsinline muted preload="auto"></video><div class="none">videos/best_wash.mp4 is missing</div></div>
   <p class="under small" style="top:788px">Recorded hand wash with the system's own result, shown at three times the speed</p>
   <div class="beside" style="width:568px"><h3></h3><ol class="steps"></ol><div class="verdict"><b></b><span></span></div></div>
 </section>
 
-<section class="scene" id="s-bad" data-chapter="Wash station" data-rub="not_done_properly">
+<section class="scene" id="s-bad" data-chapter="Product" data-rub="not_done_properly">
   <div class="head"><h2>Missed steps are named</h2></div>
   <div class="film" style="width:840px;height:630px"><video playsinline muted preload="auto"></video><div class="none">videos/not_done_properly.mp4 is missing</div></div>
   <p class="under small" style="top:788px">Recorded hand wash with the system's own result, shown at three times the speed</p>
   <div class="beside" style="width:568px"><h3></h3><ol class="steps"></ol><div class="verdict bad"><b></b><span></span></div></div>
 </section>
 
-<section class="scene dark" id="s-live" data-chapter="Wash station">
+<section class="scene dark" id="s-live" data-chapter="Product">
   <div class="head"><h2>Live test on a phone</h2></div>
   <div class="pair"><video playsinline muted preload="auto" src="videos/hand_hygiene_demo.mp4"></video><video playsinline muted preload="auto" src="videos/test2.mp4" data-stop="41"></video></div>
 </section>
 
-<section class="scene" id="s-accuracy" data-chapter="Wash station" data-hold="15">
+<section class="scene" id="s-accuracy" data-chapter="Product" data-hold="15">
   <div class="head"><h2>Tested on 42 hand washes by people it had never seen</h2></div>
   <div class="big"><b>96%</b><p>of the steps that people did were recognised</p><div class="two"><b>86%</b><p>same pass or fail as the human experts, in 36 of 42 washes</p></div></div>
   <div class="bars"><h3>Recognition score for each step, out of 100 (F1)</h3><ol id="scores"></ol></div>
   <p class="foot">What we are improving: skipped steps. In this test the system caught 27% of them.</p>
 </section>
 
-<section class="scene" id="s-ward" data-chapter="Patient bed" data-hold="18">
+<section class="scene" id="s-ward" data-chapter="Product" data-hold="18">
   <svg class="room" id="r-ward" viewBox="0 -90 1300 686" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The doctor visits bed 1, rubs hands after leaving it, and goes to bed 2. Each bed has an RFID reader."></svg>
   <div class="head"><h2>Every bed knows who is beside it</h2></div>
   <div class="side"><div class="id" id="id2"><div class="top"></div><div class="pic"></div><div class="txt"><b></b><span></span></div></div><div class="state" id="st2"></div></div>
 </section>
 
-<section class="scene" id="s-moments" data-chapter="Patient bed">
+<section class="scene" id="s-moments" data-chapter="Product">
   <div class="head"><h2>The ward camera follows the 5 moments</h2></div>
   <div class="film" style="width:1004px;height:565px"><video playsinline muted preload="auto"></video><div class="none">The clip is missing in videos/</div></div>
   <p class="under small" style="top:724px">Recorded ward scenes with the system's own tracking and results. Faces are blurred.</p>
   <ol class="list beside" id="moments" style="width:412px;top:126px"></ol>
 </section>
 
-<section class="scene" id="s-missed" data-chapter="Patient bed">
+<section class="scene" id="s-missed" data-chapter="Product">
   <div class="head"><h2>A missed hand rub is noticed</h2></div>
   <div class="film" style="width:1004px;height:565px"><video playsinline muted preload="auto"></video><div class="none">videos/clean_missed.mp4 is missing</div></div>
   <p class="under small" style="top:724px">Recorded ward scene with the system's own tracking and result. Faces are blurred.</p>
   <div class="beside" style="width:412px;top:128px"><ol class="chain" id="chain"><li><b>Puts the chart back at Bed 2</b>Touched the patient's surroundings</li><li><b>Walks away</b>A hand rub is due</li><li><b>Takes the chart at Bed 1</b>No hand rub in between</li></ol><div class="found" id="found"><b>Hand rub missed</b><span></span></div><button class="again" id="again">Play again</button></div>
 </section>
 
-<section class="scene" id="s-alert" data-chapter="Alert" data-hold="15">
+<section class="scene" id="s-alert" data-chapter="Product" data-hold="15">
   <svg class="room" id="r-alert" viewBox="0 -90 1300 686" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The nurse station screen shows an alert, and the doctor goes back to rub hands"></svg>
   <div class="head"><h2>Nurse station alerts</h2></div>
 </section>
 
-<section class="scene" id="s-board" data-chapter="Dashboard" data-hold="18">
+<section class="scene" id="s-board" data-chapter="Product" data-hold="18">
   <div class="head"><h2>Reports for every ward, team and person</h2></div>
   <span class="tag">Example data</span>
   <div class="dash">
@@ -532,7 +549,7 @@ nav ol { gap:22px }
   <p class="small source">Example data, fictional names. Today the dashboard reports by ward; team and personal reports need the badge readers, our next step.</p>
 </section>
 
-<section class="scene pitch" data-chapter="Technology" data-hold="18" aria-label="Evidence">
+<section class="scene pitch" data-chapter="Product" data-hold="18" aria-label="Evidence">
   <p class="kick">What we have measured, honestly</p>
   <h2>The parts are trained and tested; a real ward is next</h2>
   <table>
@@ -546,7 +563,23 @@ nav ol { gap:22px }
   <p class="pfoot">Accuracy in a real ward has <b>not</b> been measured yet: none of the data above comes from a fixed ward camera. That measurement is exactly what this funding buys first.</p>
 </section>
 
-<section class="scene pitch" data-chapter="Market" data-hold="16" aria-label="Market analysis">
+<section class="scene pitch" data-chapter="USP" data-hold="16" aria-label="Our USP">
+  <p class="kick">Our USP · Tracksafe</p>
+  <h2>Six reasons a hospital picks Tracksafe</h2>
+  <div class="row">
+    <div class="card"><span class="ptag">1 · Both checks</span><h3 style="margin-top:10px">Technique and timing</h3><p>The 6 WHO wash steps at the basin <b>and</b> the WHO 5 moments at the bed, in one system. No product we found does both.</p></div>
+    <div class="card"><span class="ptag">2 · Nothing to wear</span><h3 style="margin-top:10px">Uses existing CCTV</h3><p>No badges to issue and no dispensers to replace. One computer per ward reads the cameras already installed.</p></div>
+    <div class="card"><span class="ptag">3 · In time</span><h3 style="margin-top:10px">Alert before the next patient</h3><p>A missed hand rub alerts the nurse station while it can still be fixed, and every flag can be reviewed on the dashboard.</p></div>
+  </div>
+  <div class="row">
+    <div class="card"><span class="ptag">4 · Private by design</span><h3 style="margin-top:10px">No video stored</h3><p>Only events leave the ward computer, so there is no recording of patients or staff.</p></div>
+    <div class="card"><span class="ptag">5 · Trained, then measured</span><h3 style="margin-top:10px">Honest accuracy</h3><p>Our own step, touch and rub models; the moments follow the WHO rules. 96% of wash steps recognised on people it had never seen.</p></div>
+    <div class="card"><span class="ptag">6 · Built for India</span><h3 style="margin-top:10px">₹999 per bed per month</h3><p>About ₹33 a day, against ₹2,100–4,250 for electronic monitoring in published estimates. The hospital owns the hardware.</p></div>
+  </div>
+  <p class="pfoot">Accuracy: tested on 42 washes by people the system had never seen; ward accuracy is measured next, in the mock ward. Price comparison: see the competitor table.</p>
+</section>
+
+<section class="scene pitch" data-chapter="Revenue model" data-hold="16" aria-label="Market analysis">
   <p class="kick">Market analysis</p>
   <h2>A large market that still checks hand hygiene on paper</h2>
   <div class="row" style="flex:none">
@@ -561,25 +594,7 @@ nav ol { gap:22px }
   <p class="pfoot">Per year, setup excluded, team estimates. Sources: 15th Finance Commission via CASI (2025); CDDEP (medRxiv 2020); HFM trade survey (US).</p>
 </section>
 
-<section class="scene pitch" data-chapter="Market" data-hold="20" aria-label="Competitors">
-  <p class="kick">Competitor analysis</p>
-  <h2 style="font-size:40px">Others check the wash or the dispenser, never both at the bed</h2>
-  <table class="comp c2">
-    <tr><th>Who</th><th>How it works</th><th>Checks wash technique</th><th>Knows the bedside moment</th><th>What the hospital must add</th><th>In India</th></tr>
-    <tr><td><b>Manual WHO audit</b> (today)</td><td>An infection-control nurse watches and fills a form</td><td>Partly</td><td>Yes, but only for the few moments watched</td><td>Nurse hours every month</td><td>Standard practice</td></tr>
-    <tr><td><b>Ecolab</b> Hand Hygiene Compliance Monitoring</td><td>Records dispenser use by individual</td><td class="no">No</td><td class="no">No, counts uses</td><td>Connected dispensers and badges</td><td>Ecolab sells in India</td></tr>
-    <tr><td><b>GOJO</b> PURELL SMARTLINK</td><td>Connected dispensers, plus an app for direct observation</td><td class="no">No</td><td>Only through the human observer</td><td>Their dispensers</td><td>Not found</td></tr>
-    <tr><td><b>DebMed</b> (SC Johnson Professional)</td><td>Counts soap and sanitiser uses, all day</td><td class="no">No</td><td class="no">No, group compliance rate</td><td>Their dispensers</td><td>Not found</td></tr>
-    <tr><td><b>BioVigil</b></td><td>A badge that senses alcohol on the hands, at room entry and exit</td><td class="no">No</td><td>Room level only</td><td>A badge for every staff member</td><td>Not found</td></tr>
-    <tr><td><b>SureWash</b> (Glanta, Ireland)</td><td>Camera training unit that coaches the WHO hand poses</td><td class="yes">Yes, during training</td><td class="no">No</td><td>A training cart or kiosk</td><td>Not found</td></tr>
-    <tr><td><b>Datakalp HAIgenie</b> (India)</td><td>AI camera above the sink; a bedside device for hand rubs</td><td class="yes">Yes</td><td>Hand rubs only, not the 5 moments</td><td>Their camera units</td><td>Pilots in labour rooms; no recent news</td></tr>
-    <tr class="us"><td><b>Hand Hygiene Monitor</b> (us)</td><td>Basin camera, plus the ward's own CCTV at the bed</td><td class="yes">Yes, 96% of steps recognised</td><td class="yes">All 5 moments (moment 3 weak; ward accuracy not yet measured)</td><td>A basin camera and one ward computer</td><td>Built here; SUHRC pilot</td></tr>
-  </table>
-  <div class="edge"><b>Our edge:</b> of the products we found, none checks both the wash technique and the 5 moments at the bed using cameras the ward already has. And we store no video. <b>Closest rival:</b> Datakalp, so we plan to win on the bedside moments and on using existing CCTV.</div>
-  <p class="pfoot">From public product pages, trade press and studies; not tested by us. "Not found": no Indian presence in public sources.</p>
-</section>
-
-<section class="scene pitch" data-chapter="Business" data-hold="16" aria-label="Revenue model">
+<section class="scene pitch" data-chapter="Revenue model" data-hold="16" aria-label="Revenue model">
   <p class="kick">Revenue model · three ways to buy</p>
   <h2>A monthly subscription, and setup paid by the hospital</h2>
   <div class="row" style="align-items:stretch">
@@ -590,7 +605,7 @@ nav ol { gap:22px }
   <p class="pfoot">Every plan includes software updates, model retraining, support and spares. Pay a year in advance and get 2 months free. Setup hardware is billed at cost plus installation, so the hospital owns it. Team estimates, before GST.</p>
 </section>
 
-<section class="scene pitch" data-chapter="Business" data-hold="14" aria-label="Unit economics">
+<section class="scene pitch" data-chapter="Revenue model" data-hold="14" aria-label="Unit economics">
   <p class="kick">Unit economics</p>
   <h2>What one 20-bed ward earns us</h2>
   <div class="row" style="align-items:flex-start">
@@ -600,7 +615,7 @@ nav ol { gap:22px }
   <p class="pfoot">Wash-only example: 4 stations, ₹5,996 a month, about 73% margin. Team estimates, before GST.</p>
 </section>
 
-<section class="scene pitch" data-chapter="Business" data-hold="16" aria-label="Break-even">
+<section class="scene pitch" data-chapter="Revenue model" data-hold="16" aria-label="Break-even">
   <p class="kick">Path to break-even</p>
   <h2 id="be-h"></h2>
   <div class="row dense" style="align-items:flex-start">
@@ -610,7 +625,7 @@ nav ol { gap:22px }
   <p class="pfoot">Month 1 is the start of the grant. Annual prepayment is not counted; it improves cash flow, not profit. Team estimates.</p>
 </section>
 
-<section class="scene pitch" data-chapter="Plan" data-hold="18" aria-label="Go-to-market">
+<section class="scene pitch" data-chapter="Go-to-market" data-hold="18" aria-label="Go-to-market">
   <p class="kick">Go-to-market and channel partners</p>
   <h2 style="font-size:40px">Prove it at SUHRC, then sell through those who already reach infection-control teams</h2>
   <ol class="flow" style="flex:none">
@@ -630,7 +645,7 @@ nav ol { gap:22px }
   <p class="pfoot">Our proposal: partners earn 15–20% of the first-year subscription for each sale they close. No partner has been contacted yet. Sources: caho.in; AHPI (Medical Dialogues, World Health Expo); NHSRC Kayakalp guidelines 2024; Raman &amp; Weil (Medical Dialogues); KareXpert listing (nabh.co).</p>
 </section>
 
-<section class="scene pitch" data-chapter="Plan" data-hold="16" aria-label="Roadmap">
+<section class="scene pitch" data-chapter="Seed funding" data-hold="16" aria-label="Roadmap">
   <p class="kick">Roadmap</p>
   <h2>From a working prototype to a paying ward in 24 months</h2>
   <div class="tl">
@@ -641,7 +656,27 @@ nav ol { gap:22px }
   </div>
 </section>
 
-<section class="scene pitch dark" data-chapter="Funding" data-hold="14" aria-label="The ask">
+<section class="scene pitch" data-chapter="Seed funding" data-hold="16" aria-label="Seed funding value">
+  <p class="kick">Seed funding value</p>
+  <h2>The seed funding turns SIU's labs and our industry connects into a ward pilot</h2>
+  <div class="row">
+    <div class="card" style="justify-content:flex-start"><span class="ptag">Lab connects · inside SIU</span><ul class="dots" style="margin-top:10px">
+      <li><b>SUHRC, Lavale:</b> pilot ward, ethics committee, infection-control nurses</li>
+      <li><b>SCMIA:</b> clinical imaging AI, run jointly by SIT and the hospital</li>
+      <li><b>SCAAI:</b> applied AI mentors</li>
+      <li><b>SCEI incubator</b> and <b>Patent Mitra:</b> company and patent</li></ul></div>
+    <div class="card" style="justify-content:flex-start"><span class="ptag">Industry connects · after the pilot</span><ul class="dots" style="margin-top:10px">
+      <li><b>Hospital networks:</b> CAHO, AHPI (reports 10,000+ member hospitals)</li>
+      <li><b>Public hospitals:</b> NHM Kayakalp, which scores hand hygiene; Jhpiego</li>
+      <li><b>Infection-prevention suppliers:</b> Raman &amp; Weil, Ecolab India</li>
+      <li><b>Hospital software:</b> KareXpert, Napier Healthcare</li>
+      <li><b>NABH consultants:</b> Punyam, Medicuality, ICCS</li></ul></div>
+  </div>
+  <div class="edge"><b>What SIU gets back:</b> a product proven in its own hospital, publications and a patent with SIU's name on them, and a startup incubated at SCEI.</div>
+  <p class="pfoot">Industry partners have not been contacted yet; the SUHRC pilot results are our introduction to them.</p>
+</section>
+
+<section class="scene pitch dark" data-chapter="Seed funding" data-hold="14" aria-label="The ask">
   <p class="kick">The ask</p>
   <h2>Seed funding for 12 months, from today's prototype to a ward pilot</h2>
   <div class="row" style="margin-top:10px;align-items:stretch">
@@ -651,7 +686,7 @@ nav ol { gap:22px }
   <p style="font-size:20px;color:#cfe3dc">Our workstation does daily training and processes raw ward video on campus. Big runs go to SIU's DGX A100. If DGX time is confirmed, we return the ₹1.74 L cloud A100 line.</p>
 </section>
 
-<section class="scene pitch" data-chapter="Funding" data-hold="14" aria-label="Use of funds">
+<section class="scene pitch" data-chapter="Seed funding" data-hold="14" aria-label="Use of funds">
   <p class="kick">Use of funds</p>
   <h2>Where every rupee goes</h2>
   <div class="stack" id="stack"></div>
@@ -659,17 +694,17 @@ nav ol { gap:22px }
   <p class="pfoot">12 months. Prices are team estimates for December 2026 and include GST where it applies; we will confirm them with supplier quotes before purchase. Our own workstation handles daily training and keeps raw video on campus; SIU's DGX A100 takes the big runs, and cloud A100 hours are a fallback, so training is never blocked.</p>
 </section>
 
-<section class="scene pitch" data-chapter="Funding" data-hold="14" aria-label="Cost sheet 1/2">
+<section class="scene pitch" data-chapter="Seed funding" data-hold="14" aria-label="Cost sheet 1/2">
   <p class="kick">Detailed cost sheet · 1 of 2</p>
   <table id="sheet1"></table>
 </section>
 
-<section class="scene pitch" data-chapter="Funding" data-hold="14" aria-label="Cost sheet 2/2">
+<section class="scene pitch" data-chapter="Seed funding" data-hold="14" aria-label="Cost sheet 2/2">
   <p class="kick">Detailed cost sheet · 2 of 2</p>
   <table id="sheet2"></table>
 </section>
 
-<section class="scene pitch" data-chapter="Funding" data-hold="14" aria-label="Milestones">
+<section class="scene pitch" data-chapter="Seed funding" data-hold="14" aria-label="Milestones">
   <p class="kick">Milestones and tranches</p>
   <h2>Money released only against measured results</h2>
   <div class="tr" id="tranches"></div>
