@@ -269,7 +269,8 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
 #s-brand .brand { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center }
 #s-brand .logo { width:260px; height:260px; overflow:visible }
 #s-brand .ring { fill:none; stroke:rgba(139,224,187,.18); stroke-width:3 }
-#s-brand .scan { fill:none; stroke:#8be0bb; stroke-width:4; stroke-linecap:round; stroke-dasharray:22 78; transform-origin:100px 100px; animation:spin 4s linear infinite }
+#s-brand .scan { fill:none; stroke:#8be0bb; stroke-width:4; stroke-linecap:round; stroke-dasharray:22 78; transform-origin:100px 100px }
+#s-brand.on .scan { animation:spin .9s linear 3, closering .5s 2.7s ease-out forwards }   /* spins while the logo draws, then closes into a full ring */
 #s-brand .shield { fill:#0e7a55; fill-opacity:0; stroke:#8be0bb; stroke-width:5; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1 }
 #s-brand .drop { fill:#e6f1ec; transform-origin:100px 116px; transform:scale(0) }
 #s-brand .tick { fill:none; stroke:#0b3f3a; stroke-width:9; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1 }
@@ -287,6 +288,7 @@ svg .sign { font-size:17px; font-weight:700; text-anchor:middle; fill:#fff }
 @keyframes fillin { to { fill-opacity:1 } }
 @keyframes pop { to { transform:scale(1) } }
 @keyframes spin { to { transform:rotate(360deg) } }
+@keyframes closering { to { stroke-dasharray:100 0 } }
 @keyframes rise2 { from { opacity:0; transform:translateY(20px) } to { opacity:1; transform:none } }
 @media (prefers-reduced-motion:reduce) { #s-brand * { animation:none !important; opacity:1 !important; stroke-dashoffset:0 !important; fill-opacity:1 !important } #s-brand .drop { transform:none } }
 .pitch .kick { font-size:18px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ok) }
@@ -530,16 +532,6 @@ nav ol { gap:22px }
   <p class="small source">Example data, fictional names. Today the dashboard reports by ward; team and personal reports need the badge readers, our next step.</p>
 </section>
 
-<section class="scene pitch" data-chapter="Technology" data-hold="16" aria-label="How it works">
-  <p class="kick">Technology</p>
-  <h2>How it works</h2>
-  <h3>Wash station</h3>
-  <ol class="ppipe"><li><b>Camera</b>10 pictures a second</li><li><b>Find hands</b>MediaPipe<i>Ready-made</i></li><li><b>Describe</b>DINOv2 ViT-S/14<i>Ready-made</i></li><li><b>Movement</b>Optical flow<i>Ready-made</i></li><li class="ours"><b>Name the step</b>StepNet, 2.8 M parameters<i>Trained by us</i></li><li><b>Judge</b>Seconds per step: pass or steps missed<i>Rules</i></li></ol>
-  <h3>Patient bed</h3>
-  <ol class="ppipe"><li><b>Fixed camera</b>Video stays on the laptop</li><li><b>People</b>YOLO11s-pose + ByteTrack, 17 body points<i>Ready-made</i></li><li><b>3D bed geometry</b>Bed corners and height fix the camera; wrist placed in 3D<i>Our code</i></li><li class="ours"><b>Touch model</b>Gradient-boosted trees: patient, surroundings or neither<i>Trained by us</i></li><li class="ours"><b>Rub model</b>Temporal network on skeleton movement<i>Trained by us</i></li><li><b>WHO 5 moments</b>Done, missed or could not judge<i>Rules</i></li></ol>
-  <p class="pfoot">The full ward chain runs on one laptop with an RTX 3050 (4 GB): about 7 to 9 pictures a second, 3.1 GB of GPU memory, 1.5 s behind the camera. An optional second opinion on hand rubs comes from Qwen3-VL 2B.</p>
-</section>
-
 <section class="scene pitch" data-chapter="Technology" data-hold="18" aria-label="Evidence">
   <p class="kick">What we have measured, honestly</p>
   <h2>The parts are trained and tested; a real ward is next</h2>
@@ -598,18 +590,6 @@ nav ol { gap:22px }
   <p class="pfoot">Every plan includes software updates, model retraining, support and spares. Pay a year in advance and get 2 months free. Setup hardware is billed at cost plus installation, so the hospital owns it. Team estimates, before GST.</p>
 </section>
 
-<section class="scene pitch" data-chapter="Business" data-hold="14" aria-label="Wash station price">
-  <p class="kick">Why ₹1,499 a station is fair</p>
-  <h2>Less than the manual audit it replaces, and it watches every wash</h2>
-  <div class="row" style="align-items:stretch">
-    <div class="card"><span class="ptag">Against today's audit</span><p class="pbig num" style="margin-top:12px">₹1,600+</p><p>is what a manual audit of one area costs each month: about 8 hours of an infection-control nurse's time at about ₹200 an hour. That buys a sample of a few dozen washes. The station checks <b>every</b> wash on every shift, including nights.</p></div>
-    <div class="card"><span class="ptag">Per wash</span><p class="pbig num" style="margin-top:12px">~50 paise</p><p>a station used about 100 times a day costs ₹50 a day, so about 50 paise a wash. That is less than the sanitiser used in each rub.</p></div>
-    <div class="card"><span class="ptag">Our cost</span><p class="pbig num" style="margin-top:12px">₹400</p><p>a month to serve each station (support, spares, hosting and model updates), so the margin is 73%. The hospital owns the ₹6,000 of hardware, so we carry no hardware risk.</p></div>
-  </div>
-  <ul class="dots"><li><b>NABH accreditation requires hand hygiene audits.</b> The station's monthly compliance report gives the audit evidence the hospital needs anyway.</li><li><b>One infection prevented</b> (extra ICU days and antibiotics) costs the hospital far more than a year of a station.</li></ul>
-  <p class="pfoot">Nurse hours, nurse cost and the number of washes a day are team estimates, to be measured in the SUHRC pilot.</p>
-</section>
-
 <section class="scene pitch" data-chapter="Business" data-hold="14" aria-label="Unit economics">
   <p class="kick">Unit economics</p>
   <h2>What one 20-bed ward earns us</h2>
@@ -661,7 +641,68 @@ nav ol { gap:22px }
   </div>
 </section>
 
-<section class="scene pitch" data-chapter="Plan" data-hold="18" aria-label="Journey">
+<section class="scene pitch dark" data-chapter="Funding" data-hold="14" aria-label="The ask">
+  <p class="kick">The ask</p>
+  <h2>Seed funding for 12 months, from today's prototype to a ward pilot</h2>
+  <div class="row" style="margin-top:10px;align-items:stretch">
+    <div class="card" style="flex:1.2"><p class="small" style="color:#b7d0c8">Cash grant</p><p class="pbig num" id="ask" style="font-size:110px;margin:10px 0"></p><p id="ask-words"></p><p style="margin-top:14px">Released in 3 tranches, each against a measured result (see the milestones slide).</p></div>
+    <div class="card"><h3>In-kind support we request</h3><ul class="dots" style="margin-top:10px"><li>SUHRC as the pilot site, with an introduction to its ethics committee and infection-control team</li><li>Time on the university's NVIDIA DGX A100 for large training runs</li><li>A lab room at Lavale for the mock ward</li><li>Mentors from SIT, SCAAI and SCMIA</li><li>Incubation at SCEI; patent filed through Patent Mitra</li></ul></div>
+  </div>
+  <p style="font-size:20px;color:#cfe3dc">Our workstation does daily training and processes raw ward video on campus. Big runs go to SIU's DGX A100. If DGX time is confirmed, we return the ₹1.74 L cloud A100 line.</p>
+</section>
+
+<section class="scene pitch" data-chapter="Funding" data-hold="14" aria-label="Use of funds">
+  <p class="kick">Use of funds</p>
+  <h2>Where every rupee goes</h2>
+  <div class="stack" id="stack"></div>
+  <ul class="legend" id="legend"></ul>
+  <p class="pfoot">12 months. Prices are team estimates for December 2026 and include GST where it applies; we will confirm them with supplier quotes before purchase. Our own workstation handles daily training and keeps raw video on campus; SIU's DGX A100 takes the big runs, and cloud A100 hours are a fallback, so training is never blocked.</p>
+</section>
+
+<section class="scene pitch" data-chapter="Funding" data-hold="14" aria-label="Cost sheet 1/2">
+  <p class="kick">Detailed cost sheet · 1 of 2</p>
+  <table id="sheet1"></table>
+</section>
+
+<section class="scene pitch" data-chapter="Funding" data-hold="14" aria-label="Cost sheet 2/2">
+  <p class="kick">Detailed cost sheet · 2 of 2</p>
+  <table id="sheet2"></table>
+</section>
+
+<section class="scene pitch" data-chapter="Funding" data-hold="14" aria-label="Milestones">
+  <p class="kick">Milestones and tranches</p>
+  <h2>Money released only against measured results</h2>
+  <div class="tr" id="tranches"></div>
+  <p class="pfoot">The university receives a short progress report and a demonstration at each tranche, the benchmark results, and acknowledgement in every publication and pitch. Targets will be confirmed with our mentors before the start.</p>
+</section>
+
+<section class="scene pitch dark" data-chapter="" aria-label="Thank you">
+  <div style="margin:auto;text-align:center"><h1>Thank you</h1><p class="lead" style="margin-top:20px">Hand Hygiene Monitor · we would welcome your questions</p><p style="margin-top:30px">Team 16 · Parth Choudhari · Sumukh Chourasia · Heli Gandhi · Soumya Mehar</p></div>
+</section>
+
+<section class="scene pitch" data-chapter="" aria-label="How it works">
+  <p class="kick">Technology</p>
+  <h2>How it works</h2>
+  <h3>Wash station</h3>
+  <ol class="ppipe"><li><b>Camera</b>10 pictures a second</li><li><b>Find hands</b>MediaPipe<i>Ready-made</i></li><li><b>Describe</b>DINOv2 ViT-S/14<i>Ready-made</i></li><li><b>Movement</b>Optical flow<i>Ready-made</i></li><li class="ours"><b>Name the step</b>StepNet, 2.8 M parameters<i>Trained by us</i></li><li><b>Judge</b>Seconds per step: pass or steps missed<i>Rules</i></li></ol>
+  <h3>Patient bed</h3>
+  <ol class="ppipe"><li><b>Fixed camera</b>Video stays on the laptop</li><li><b>People</b>YOLO11s-pose + ByteTrack, 17 body points<i>Ready-made</i></li><li><b>3D bed geometry</b>Bed corners and height fix the camera; wrist placed in 3D<i>Our code</i></li><li class="ours"><b>Touch model</b>Gradient-boosted trees: patient, surroundings or neither<i>Trained by us</i></li><li class="ours"><b>Rub model</b>Temporal network on skeleton movement<i>Trained by us</i></li><li><b>WHO 5 moments</b>Done, missed or could not judge<i>Rules</i></li></ol>
+  <p class="pfoot">The full ward chain runs on one laptop with an RTX 3050 (4 GB): about 7 to 9 pictures a second, 3.1 GB of GPU memory, 1.5 s behind the camera. An optional second opinion on hand rubs comes from Qwen3-VL 2B.</p>
+</section>
+
+<section class="scene pitch" data-chapter="" aria-label="Wash station price">
+  <p class="kick">Why ₹1,499 a station is fair</p>
+  <h2>Less than the manual audit it replaces, and it watches every wash</h2>
+  <div class="row" style="align-items:stretch">
+    <div class="card"><span class="ptag">Against today's audit</span><p class="pbig num" style="margin-top:12px">₹1,600+</p><p>is what a manual audit of one area costs each month: about 8 hours of an infection-control nurse's time at about ₹200 an hour. That buys a sample of a few dozen washes. The station checks <b>every</b> wash on every shift, including nights.</p></div>
+    <div class="card"><span class="ptag">Per wash</span><p class="pbig num" style="margin-top:12px">~50 paise</p><p>a station used about 100 times a day costs ₹50 a day, so about 50 paise a wash. That is less than the sanitiser used in each rub.</p></div>
+    <div class="card"><span class="ptag">Our cost</span><p class="pbig num" style="margin-top:12px">₹400</p><p>a month to serve each station (support, spares, hosting and model updates), so the margin is 73%. The hospital owns the ₹6,000 of hardware, so we carry no hardware risk.</p></div>
+  </div>
+  <ul class="dots"><li><b>NABH accreditation requires hand hygiene audits.</b> The station's monthly compliance report gives the audit evidence the hospital needs anyway.</li><li><b>One infection prevented</b> (extra ICU days and antibiotics) costs the hospital far more than a year of a station.</li></ul>
+  <p class="pfoot">Nurse hours, nurse cost and the number of washes a day are team estimates, to be measured in the SUHRC pilot.</p>
+</section>
+
+<section class="scene pitch" data-chapter="" aria-label="Journey">
   <p class="kick">How we build it · from data to the ward</p>
   <h2>The journey, step by step</h2>
   <div class="lane"><b class="phase">1 · Data<small>Months 1–6</small></b><ol class="flow">
@@ -685,17 +726,7 @@ nav ol { gap:22px }
   <p class="loop">↺ The loop: <b>Improve</b> sends new labels back to <b>Label</b>, so the system gets better the longer it runs in a ward</p>
 </section>
 
-<section class="scene pitch dark" data-chapter="Funding" data-hold="14" aria-label="The ask">
-  <p class="kick">The ask</p>
-  <h2>Seed funding for 12 months, from today's prototype to a ward pilot</h2>
-  <div class="row" style="margin-top:10px;align-items:stretch">
-    <div class="card" style="flex:1.2"><p class="small" style="color:#b7d0c8">Cash grant</p><p class="pbig num" id="ask" style="font-size:110px;margin:10px 0"></p><p id="ask-words"></p><p style="margin-top:14px">Released in 3 tranches, each against a measured result (see the milestones slide).</p></div>
-    <div class="card"><h3>In-kind support we request</h3><ul class="dots" style="margin-top:10px"><li>SUHRC as the pilot site, with an introduction to its ethics committee and infection-control team</li><li>Time on the university's NVIDIA DGX A100 for large training runs</li><li>A lab room at Lavale for the mock ward</li><li>Mentors from SIT, SCAAI and SCMIA</li><li>Incubation at SCEI; patent filed through Patent Mitra</li></ul></div>
-  </div>
-  <p style="font-size:20px;color:#cfe3dc">Our workstation does daily training and processes raw ward video on campus. Big runs go to SIU's DGX A100. If DGX time is confirmed, we return the ₹1.74 L cloud A100 line.</p>
-</section>
-
-<section class="scene pitch" data-chapter="Funding" data-hold="14" aria-label="Built on SIU">
+<section class="scene pitch" data-chapter="" aria-label="Built on SIU">
   <p class="kick">Why Symbiosis is the right home</p>
   <h2>SIU already has the hospital, the compute and the mentors</h2>
   <div class="row">
@@ -710,25 +741,7 @@ nav ol { gap:22px }
   <p class="pfoot">From public SIU pages (siu.edu.in, symbiosis.ac.in; the equipment list is from scri.siu.edu.in, February 2024). Bed and ICU counts differ between pages. Access to each resource is still to be confirmed.</p>
 </section>
 
-<section class="scene pitch" data-chapter="Funding" data-hold="14" aria-label="Use of funds">
-  <p class="kick">Use of funds</p>
-  <h2>Where every rupee goes</h2>
-  <div class="stack" id="stack"></div>
-  <ul class="legend" id="legend"></ul>
-  <p class="pfoot">12 months. Prices are team estimates for December 2026 and include GST where it applies; we will confirm them with supplier quotes before purchase. Our own workstation handles daily training and keeps raw video on campus; SIU's DGX A100 takes the big runs, and cloud A100 hours are a fallback, so training is never blocked.</p>
-</section>
-
-<section class="scene pitch" data-chapter="Funding" data-hold="14" aria-label="Cost sheet 1/2">
-  <p class="kick">Detailed cost sheet · 1 of 2</p>
-  <table id="sheet1"></table>
-</section>
-
-<section class="scene pitch" data-chapter="Funding" data-hold="14" aria-label="Cost sheet 2/2">
-  <p class="kick">Detailed cost sheet · 2 of 2</p>
-  <table id="sheet2"></table>
-</section>
-
-<section class="scene pitch" data-chapter="Funding" data-hold="16" aria-label="Training plan">
+<section class="scene pitch" data-chapter="" aria-label="Training plan">
   <p class="kick">What the compute budget buys</p>
   <h2 style="font-size:38px">Training plan: every model, with validation and testing</h2>
   <table class="tight">
@@ -749,14 +762,7 @@ nav ol { gap:22px }
   <p class="pfoot">GPU-hours on an RTX 5090-class GPU (an A100 is about the same). StepNet's run time is measured (about 4 h on a cloud L4); the times for the new models are typical for models of their size. Labelled data, not compute, is what limits how fast we can go.</p>
 </section>
 
-<section class="scene pitch" data-chapter="Funding" data-hold="14" aria-label="Milestones">
-  <p class="kick">Milestones and tranches</p>
-  <h2>Money released only against measured results</h2>
-  <div class="tr" id="tranches"></div>
-  <p class="pfoot">The university receives a short progress report and a demonstration at each tranche, the benchmark results, and acknowledgement in every publication and pitch. Targets will be confirmed with our mentors before the start.</p>
-</section>
-
-<section class="scene pitch" data-chapter="Funding" data-hold="14" aria-label="Risks">
+<section class="scene pitch" data-chapter="" aria-label="Risks">
   <p class="kick">Risks, and how we handle them</p>
   <h2>What could go wrong</h2>
   <table>
@@ -769,10 +775,6 @@ nav ol { gap:22px }
     <tr><td>Data licences</td><td>The final product uses only our own mock-ward and pilot data; academic datasets are used for research only</td></tr>
     <tr><td>Team continuity</td><td>Monthly stipends, documented code and handoff notes, and a faculty mentor</td></tr>
   </table>
-</section>
-
-<section class="scene pitch dark" data-chapter="" aria-label="Thank you">
-  <div style="margin:auto;text-align:center"><h1>Thank you</h1><p class="lead" style="margin-top:20px">Hand Hygiene Monitor · we would welcome your questions</p><p style="margin-top:30px">Team 16 · Parth Choudhari · Sumukh Chourasia · Heli Gandhi · Soumya Mehar</p></div>
 </section>
 
 <section class="scene pitch" data-chapter="" aria-label="Appendix: moments">
